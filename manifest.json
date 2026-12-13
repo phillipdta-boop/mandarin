@@ -1,0 +1,14 @@
+{
+  "name": "Mandarin 1000",
+  "short_name": "Mandarin",
+  "description": "Daily Mandarin vocabulary: the core 1,200 words, then advanced.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ee",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,434 @@
+'use strict';
+/* Mandarin 1000 — daily vocabulary trainer. All progress is stored on this device (localStorage). */
+
+// ---------- Data ----------
+const W = WORDS.map((w, i) => ({ h: w[0], p: w[1], m: w[2], l: w[3], i }));
+const BYH = Object.fromEntries(W.map(w => [w.h, w]));
+const CORE = W.filter(w => w.l <= 4);
+const ADV = W.filter(w => w.l === 5);
+const KEY = 'mandarin.v1';
+const DAY = 86400000;
+
+const DEFAULT_SETTINGS = { perDay: 10, dir: 'zh', autoplay: true, tones: true };
+let S = load();
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.cards) return { cards: s.cards, log: s.log || {}, best: s.best || 0, settings: { ...DEFAULT_SETTINGS, ...s.settings } };
+  } catch (e) { /* fall through */ }
+  return { cards: {}, log: {}, best: 0, settings: { ...DEFAULT_SETTINGS } };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function today() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / DAY); }
+function dayDate(n) { return new Date(n * DAY); } // read with UTC getters
+
+// ---------- Helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => n.toLocaleString('en');
+const TONES = { 1: 'āēīōūǖĀĒĪŌŪǕ', 2: 'áéíóúǘÁÉÍÓÚǗ', 3: 'ǎěǐǒǔǚǍĚǏǑǓǙ', 4: 'àèìòùǜÀÈÌÒÙǛ' };
+function toneOf(syl) { for (const t of [1, 2, 3, 4]) if ([...syl].some(c => TONES[t].includes(c))) return t; return 5; }
+function sylls(p) { return p.split(/\s+/).filter(Boolean); }
+function pyHTML(p) { return sylls(p).map(s => `<span class="t${toneOf(s)}">${esc(s)}</span>`).join(''); }
+function hzHTML(w) {
+  const chars = [...w.h], sy = sylls(w.p);
+  if (chars.length !== sy.length) return esc(w.h);
+  return chars.map((c, i) => `<span class="t${toneOf(sy[i])}">${esc(c)}</span>`).join('');
+}
+const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '').toLowerCase();
+const PLAIN = W.map(w => plain(w.p));
+
+function status(h) { const c = S.cards[h]; return !c ? 'new' : c.learned ? 'learned' : 'learning'; }
+function countLearned(list) { return list.reduce((n, w) => n + (S.cards[w.h] && S.cards[w.h].learned ? 1 : 0), 0); }
+function countLearning(list) { return list.reduce((n, w) => n + (S.cards[w.h] && !S.cards[w.h].learned ? 1 : 0), 0); }
+function coreAllStarted() { return CORE.every(w => S.cards[w.h]); }
+function stage() { return coreAllStarted() ? 'Advanced' : 'Core'; }
+function logDay(t) { return S.log[t] || (S.log[t] = { n: 0, r: 0 }); }
+
+function streak() {
+  const t = today();
+  let d = (S.log[t] && S.log[t].r) ? t : t - 1, n = 0;
+  while (S.log[d] && S.log[d].r) { n++; d--; }
+  if (n > S.best) { S.best = n; save(); }
+  return n;
+}
+function dueList() {
+  const t = today();
+  return Object.keys(S.cards).filter(h => BYH[h] && S.cards[h].due <= t)
+    .sort((a, b) => S.cards[a].due - S.cards[b].due || BYH[a].i - BYH[b].i);
+}
+function newLeftToday() { return Math.max(0, S.settings.perDay - (S.log[today()] ? S.log[today()].n : 0)); }
+function nextNew(n) {
+  const out = [];
+  for (const w of CORE.concat(ADV)) { if (out.length >= n) break; if (!S.cards[w.h]) out.push(w.h); }
+  return out;
+}
+
+// ---------- Speech ----------
+let zhVoice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.8; if (zhVoice) u.voice = zhVoice;
+  speechSynthesis.speak(u);
+}
+const SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+// ---------- Scheduling (simple spaced repetition) ----------
+// Each card: { iv: interval days, ease, due: day number, reps, lapses, learned, la: learned day, s: first-seen day }
+function newCard() { return { iv: 0, ease: 2.5, due: today(), reps: 0, lapses: 0, learned: false, la: 0, s: today() }; }
+function nextIv(c, g) {
+  const b = c.iv;
+  if (g === 'again') return 0;
+  if (g === 'hard') return b ? Math.max(b + 1, Math.round(b * 1.2)) : 1;
+  if (g === 'good') return b ? Math.max(b + 1, Math.round(b * c.ease)) : 1;
+  return b ? Math.max(b + 2, Math.round(b * c.ease * 1.3)) : 3; // easy
+}
+const ivLabel = d => d === 0 ? 'again' : d < 30 ? d + 'd' : d < 365 ? Math.round(d / 30) + 'mo' : '1y';
+const LEARN_AT = 7; // a word is suggested as "learned" once you recall it with a 7+ day gap
+
+function markLearned(h, on) {
+  const c = S.cards[h] || (S.cards[h] = newCard());
+  c.learned = on;
+  if (on) { c.la = today(); c.iv = Math.max(c.iv, 21); c.due = today() + c.iv; }
+  else { c.la = 0; c.iv = Math.min(c.iv, 1); c.due = today(); }
+  save();
+}
+
+// ---------- Session ----------
+let ses = null;
+function startSession(extraNew) {
+  const t = today();
+  const due = dueList();
+  const fresh = nextNew(extraNew != null ? extraNew : newLeftToday());
+  const q = [];
+  // Mix: introduce a new word after every 2 reviews; each new word is quizzed again a few cards later.
+  let di = 0, ni = 0;
+  while (di < due.length || ni < fresh.length) {
+    for (let k = 0; k < 2 && di < due.length; k++) q.push({ h: due[di++], kind: 'review' });
+    if (ni < fresh.length) q.push({ h: fresh[ni++], kind: 'intro' });
+  }
+  if (!q.length) return render();
+  ses = { q, pos: 0, total: q.length, revealed: false, done: { r: 0, n: 0, again: 0 }, suggest: [], day: t };
+  $('#session').hidden = false;
+  drawCard();
+}
+function endSession() {
+  ses = null; $('#session').hidden = true; speechSynthesis && speechSynthesis.cancel(); render();
+}
+function cur() { return ses.q[ses.pos]; }
+function insertLater(item, gap) { ses.q.splice(Math.min(ses.q.length, ses.pos + 1 + gap), 0, item); ses.total++; }
+
+function drawCard() {
+  if (ses.pos >= ses.q.length) return drawDone();
+  const it = cur(), w = BYH[it.h];
+  const pct = Math.round(ses.pos / ses.total * 100);
+  const toneCls = S.settings.tones ? '' : ' notone';
+  const long = [...w.h].length > 2 ? ' long' : '';
+  let body, foot;
+  if (it.kind === 'intro') {
+    body = `<div class="flash${toneCls}"><span class="tag new">New word</span><span class="lvlbadge">HSK ${w.l}</span>
+      <div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.m)}</div>
+      <button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button></div>`;
+    foot = `<button class="btn" data-act="learnit">Got it — start learning</button>
+      <button class="linkbtn" data-act="knowit">I already know this word</button>`;
+    if (S.settings.autoplay) setTimeout(() => speak(w.h), 150);
+  } else {
+    const dir = it.dir || (it.dir = S.settings.dir === 'mix' ? (Math.random() < .5 ? 'zh' : 'en') : S.settings.dir);
+    const c = S.cards[it.h];
+    const label = it.kind === 'quiz' ? 'Check' : c.learned ? 'Learned · review' : 'Review';
+    const front = dir === 'zh'
+      ? `<div class="hz${long}">${ses.revealed ? hzHTML(w) : esc(w.h)}</div>`
+      : `<div class="mean q">${esc(w.m)}</div>`;
+    const back = ses.revealed
+      ? (dir === 'zh'
+          ? `<div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.m)}</div>`
+          : `<div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div>`)
+        + `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>`
+      : (dir === 'zh' ? `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>` : `<p class="muted small">Say it in Mandarin, then tap to check</p>`);
+    body = `<div class="flash${toneCls}" data-act="reveal"><span class="tag">${label}</span><span class="lvlbadge">HSK ${w.l}</span>${front}${back}</div>`;
+    if (!ses.revealed) foot = `<button class="btn" data-act="reveal">Show answer</button>`;
+    else {
+      const g = ['again', 'hard', 'good', 'easy'];
+      const names = { again: 'Forgot', hard: 'Hard', good: 'Good', easy: 'Easy' };
+      foot = `<div class="grades">${g.map((k, i) => `<button class="g-${k}" data-grade="${k}">${names[k]}<small>${ivLabel(nextIv(c, k))}</small></button>`).join('')}</div>`
+        + (c.learned ? '' : `<button class="linkbtn" data-act="marklearned">I know this well — mark as learned</button>`);
+    }
+  }
+  $('#session').innerHTML = `<div class="s-top"><button class="x" data-act="close" aria-label="Close">×</button>
+    <div class="bar"><i style="width:${pct}%"></i></div><span class="left">${ses.q.length - ses.pos}</span></div>
+    <div class="s-body">${body}</div><div class="s-foot">${foot}</div>`;
+}
+
+function introduce(known) {
+  const it = cur(), t = today();
+  const c = S.cards[it.h] = newCard();
+  logDay(t).n++; ses.done.n++;
+  if (known) { markLearned(it.h, true); toast(`${it.h} marked as learned`); }
+  else insertLater({ h: it.h, kind: 'quiz' }, 3);
+  save(); ses.pos++; ses.revealed = false; drawCard();
+}
+function grade(g) {
+  const it = cur(), c = S.cards[it.h], t = today();
+  const iv = nextIv(c, g);
+  if (g === 'again') {
+    c.ease = Math.max(1.3, c.ease - 0.2);
+    if (c.iv > 0) c.lapses++;
+    if (c.learned) { c.learned = false; c.la = 0; toast(`${it.h} moved back to learning`); }
+    c.iv = 0; c.due = t; ses.done.again++;
+    insertLater({ h: it.h, kind: 'quiz' }, 4);
+  } else {
+    if (g === 'hard') c.ease = Math.max(1.3, c.ease - 0.15);
+    if (g === 'easy') c.ease = Math.min(3.5, c.ease + 0.15);
+    const gap = c.iv;
+    c.iv = Math.min(iv, 365); c.due = t + c.iv; c.reps++;
+    if (!c.learned && gap >= LEARN_AT && !ses.suggest.includes(it.h)) ses.suggest.push(it.h);
+  }
+  logDay(t).r++; ses.done.r++;
+  save(); ses.pos++; ses.revealed = false; drawCard();
+}
+
+function drawDone() {
+  const sug = ses.suggest.filter(h => S.cards[h] && !S.cards[h].learned);
+  const st = streak();
+  const more = nextNew(1).length > 0;
+  $('#session').innerHTML = `<div class="s-top"><button class="x" data-act="close" aria-label="Close">×</button>
+    <div class="bar"><i style="width:100%"></i></div><span class="left">0</span></div>
+    <div class="s-body"><div class="done"><div class="big">🎉</div><h2>Session complete</h2>
+    <p class="muted">${ses.done.n} new word${ses.done.n === 1 ? '' : 's'} · ${ses.done.r} review${ses.done.r === 1 ? '' : 's'}${st ? ` · 🔥 ${st}-day streak` : ''}</p></div>
+    ${sug.length ? `<div class="card"><h2>Ready to mark as learned?</h2><p class="muted small">You recalled these after a gap of a week or more. Untick any you're not sure of. Learned words still come back now and then so you keep them.</p>
+      ${sug.map(h => `<label class="cand"><input type="checkbox" checked value="${esc(h)}"><span class="zh">${esc(h)}</span><span><b>${esc(BYH[h].p)}</b><br><span class="small muted">${esc(BYH[h].m)}</span></span></label>`).join('')}
+      <button class="btn" data-act="confirmlearned" style="margin-top:14px">Confirm learned</button></div>` : ''}
+    </div><div class="s-foot">${more ? `<button class="btn ghost" data-act="more">Learn 5 more words</button>` : ''}
+    <button class="btn" data-act="close">Done</button></div>`;
+}
+
+$('#session').addEventListener('click', e => {
+  const a = e.target.closest('[data-act],[data-grade]'); if (!a) return;
+  const act = a.dataset.act;
+  if (a.dataset.grade) return grade(a.dataset.grade);
+  if (act === 'close') return endSession();
+  if (act === 'speak') { e.stopPropagation(); return speak(BYH[cur().h].h); }
+  if (act === 'reveal' && !ses.revealed && cur().kind !== 'intro') {
+    ses.revealed = true; drawCard(); if (S.settings.autoplay) speak(BYH[cur().h].h); return;
+  }
+  if (act === 'learnit') return introduce(false);
+  if (act === 'knowit') return introduce(true);
+  if (act === 'marklearned') { const h = cur().h; markLearned(h, true); toast(`${h} marked as learned`); logDay(today()).r++; ses.done.r++; save(); ses.pos++; ses.revealed = false; return drawCard(); }
+  if (act === 'confirmlearned') {
+    const boxes = [...document.querySelectorAll('#session .cand input:checked')];
+    boxes.forEach(b => markLearned(b.value, true));
+    ses.suggest = []; toast(`${boxes.length} word${boxes.length === 1 ? '' : 's'} marked as learned`); return drawDone();
+  }
+  if (act === 'more') { ses = null; return startSession(5); }
+});
+document.addEventListener('keydown', e => {
+  if (!ses || e.target.tagName === 'INPUT') return;
+  const it = cur(); if (!it) return;
+  if (it.kind === 'intro') { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); introduce(false); } return; }
+  if (!ses.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); ses.revealed = true; drawCard(); if (S.settings.autoplay) speak(it.h); }
+  else if (ses.revealed && '1234'.includes(e.key)) grade(['again', 'hard', 'good', 'easy'][+e.key - 1]);
+});
+
+// ---------- Tabs ----------
+let tab = 'today';
+const titles = { today: 'Today', words: 'Words', progress: 'Progress', settings: 'Settings' };
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab = b.dataset.tab; render(); $('#view').scrollTop = 0;
+});
+function render() {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#title').textContent = titles[tab];
+  const st = streak();
+  $('#streak').hidden = !st; $('#streak').textContent = `🔥 ${st}`;
+  ({ today: renderToday, words: renderWords, progress: renderProgress, settings: renderSettings })[tab]();
+}
+
+function ring(val, max, label) {
+  const r = 48, C = 2 * Math.PI * r, f = max ? val / max : 0;
+  return `<div class="ring"><svg width="112" height="112"><circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--line)" stroke-width="10"/>
+    <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round"
+    stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}"/></svg><div class="num"><b>${fmt(val)}</b><span>of ${fmt(max)}</span></div></div>`;
+}
+
+function renderToday() {
+  const due = dueList().length, nl = Math.min(newLeftToday(), nextNew(newLeftToday()).length);
+  const coreL = countLearned(CORE), advL = countLearned(ADV);
+  const adv = stage() === 'Advanced';
+  const t = today(), lg = S.log[t] || { n: 0, r: 0 };
+  const hero = adv
+    ? `${ring(advL, ADV.length)}<div><p><b>Advanced stage</b></p><p class="muted small">Core complete to start: ${fmt(coreL)} / ${fmt(CORE.length)} learned. Now adding HSK 5 words.</p></div>`
+    : `${ring(coreL, CORE.length)}<div><p><b>Core words learned</b></p><p class="muted small">The ~1,200 most useful words (HSK 1–4) — your base for everyday conversation.</p></div>`;
+  let action;
+  if (due + nl > 0) action = `<button class="btn" id="go">Start today's session</button>`;
+  else if (nextNew(1).length) action = `<p style="text-align:center;margin:4px 0 12px">✅ All done for today</p><button class="btn ghost" id="extra">Learn 5 extra words</button>`;
+  else action = `<p style="text-align:center">Nothing due — you've started every word in the list!</p>`;
+  const nextWords = nextNew(Math.max(nl, 0)).slice(0, 5);
+  $('#view').innerHTML = `
+    <div class="card"><div class="hero">${hero}</div>
+      <div class="counts"><div><b>${due}</b><span>to review</span></div><div><b>${nl}</b><span>new today</span></div><div><b>${lg.r}</b><span>done today</span></div></div>
+      ${action}</div>
+    ${nextWords.length ? `<div class="card"><h2>Coming up today</h2>${nextWords.map(h => `<div class="row" style="padding:4px 0"><span class="zh" style="font-size:22px;min-width:2.6em">${esc(h)}</span><span class="muted small">${esc(BYH[h].m)}</span></div>`).join('')}</div>` : ''}
+    <div class="card small muted">Each day: review words that are due, then learn ${S.settings.perDay} new ones. Grade yourself honestly — words you find easy come back less often. After you recall a word with a week's gap, you'll be asked to confirm it as <b>learned</b>.</div>`;
+  const go = $('#go'); if (go) go.onclick = () => startSession();
+  const ex = $('#extra'); if (ex) ex.onclick = () => startSession(5);
+}
+
+// Words list
+let wf = { q: '', st: 'all', lv: 0, lim: 150 };
+function renderWords() {
+  $('#view').innerHTML = `<input class="search" id="q" type="search" placeholder="Search 汉字, pinyin or English" value="${esc(wf.q)}" autocomplete="off">
+    <div class="chips" id="stc">${['all', 'learned', 'learning', 'new'].map(s => `<button data-st="${s}" class="${wf.st === s ? 'on' : ''}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div>
+    <div class="chips" id="lvc">${[0, 1, 2, 3, 4, 5].map(l => `<button data-lv="${l}" class="${wf.lv === l ? 'on' : ''}">${l ? 'HSK ' + l + (l === 5 ? ' · Adv' : '') : 'All levels'}</button>`).join('')}</div>
+    <div id="wlist"></div>`;
+  const q = $('#q');
+  q.oninput = () => { wf.q = q.value; wf.lim = 150; drawList(); };
+  $('#stc').onclick = e => { const b = e.target.closest('button'); if (!b) return; wf.st = b.dataset.st; wf.lim = 150; renderWords(); };
+  $('#lvc').onclick = e => { const b = e.target.closest('button'); if (!b) return; wf.lv = +b.dataset.lv; wf.lim = 150; renderWords(); };
+  drawList();
+}
+function drawList() {
+  const raw = wf.q.trim().toLowerCase(), pq = plain(raw);
+  const res = W.filter(w => (!wf.lv || w.l === wf.lv) && (wf.st === 'all' || status(w.h) === wf.st) &&
+    (!raw || w.h.includes(raw) || (pq && PLAIN[w.i].includes(pq)) || w.m.toLowerCase().includes(raw)));
+  const shown = res.slice(0, wf.lim);
+  $('#wlist').innerHTML = `<p class="muted small">${fmt(res.length)} word${res.length === 1 ? '' : 's'}</p>` +
+    (shown.length ? `<div class="wl">${shown.map(w => `<button class="wr" data-h="${esc(w.h)}"><span class="zh">${esc(w.h)}</span>
+      <span class="info"><div class="p">${esc(w.p)}</div><div class="muted">${esc(w.m)}</div></span><span class="dot ${status(w.h)}"></span></button>`).join('')}</div>` : '') +
+    (res.length > wf.lim ? `<button class="btn plain" id="morew">Show more</button>` : '');
+  $('#wlist').onclick = e => {
+    if (e.target.id === 'morew') { wf.lim += 300; return drawList(); }
+    const r = e.target.closest('.wr'); if (r) openWord(r.dataset.h);
+  };
+}
+function openWord(h) {
+  const w = BYH[h], c = S.cards[h], st = status(h);
+  const info = !c ? 'Not started yet' : c.learned ? `Learned · next check ${dueIn(c.due)}` : `Learning · next review ${dueIn(c.due)}`;
+  const sh = $('#sheet');
+  sh.innerHTML = `<div class="panel${S.settings.tones ? '' : ' notone'}"><div class="grab"></div>
+    <div class="hz${[...w.h].length > 2 ? ' long' : ''}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.m)}</div>
+    <button class="speak" data-act="speak">${SPK}</button>
+    <p class="muted small">HSK ${w.l} ${w.l === 5 ? '(Advanced)' : '(Core)'} · ${info}</p>
+    ${st !== 'learned' ? `<button class="btn" data-act="learn">Mark as learned</button>` : `<button class="btn ghost" data-act="unlearn">Not sure any more — back to learning</button>`}
+    ${st === 'new' ? `<button class="btn ghost" data-act="study">Add to today's reviews</button>` : ''}
+    <button class="btn plain" data-act="close">Close</button></div>`;
+  sh.hidden = false;
+  sh.onclick = e => {
+    if (e.target === sh) return closeSheet();
+    const a = e.target.closest('[data-act]'); if (!a) return;
+    const act = a.dataset.act;
+    if (act === 'speak') return speak(h);
+    if (act === 'learn') { markLearned(h, true); toast(`${h} marked as learned`); }
+    if (act === 'unlearn') { markLearned(h, false); toast(`${h} is back in your reviews`); }
+    if (act === 'study') { S.cards[h] = newCard(); logDay(today()).n++; save(); toast(`${h} added to today's reviews`); }
+    closeSheet();
+  };
+}
+function closeSheet() { $('#sheet').hidden = true; render(); }
+function dueIn(d) { const n = d - today(); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
+
+// Progress
+function renderProgress() {
+  const t = today(), st = streak();
+  const lvls = [1, 2, 3, 4, 5].map(l => { const ws = W.filter(w => w.l === l); return { l, n: ws.length, a: countLearned(ws), b: countLearning(ws) }; });
+  const coreL = countLearned(CORE), coreG = countLearning(CORE), advL = countLearned(ADV), advG = countLearning(ADV);
+  const days = []; for (let d = t - 13; d <= t; d++) days.push((S.log[d] && S.log[d].r) || 0);
+  const mx = Math.max(1, ...days);
+  const total = Object.values(S.log).reduce((n, x) => n + (x.r || 0), 0);
+  const bar = (a, b, n) => `<div class="bar"><i class="l" style="width:${a / n * 100}%"></i><i class="g" style="width:${b / n * 100}%"></i></div>`;
+  const pct = n => Math.round(n * 100);
+  const dl = n => { const d = dayDate(n); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
+  $('#view').innerHTML = `
+    <div class="card"><h2>Core — conversational base</h2>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:34px;font-weight:700">${fmt(coreL)}<span class="muted" style="font-size:16px;font-weight:400"> / ${fmt(CORE.length)}</span></span><b>${pct(coreL / CORE.length)}%</b></div>
+      ${bar(coreL, coreG, CORE.length)}
+      <p class="muted small">${fmt(coreG)} more in progress · ${fmt(CORE.length - coreL - coreG)} not started${coreL >= 1000 ? ' · 🎯 Past 1,000 words!' : ` · ${fmt(Math.max(0, 1000 - coreL))} to go to 1,000`}</p></div>
+    <div class="card"><h2>Advanced (HSK 5)</h2>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:28px;font-weight:700">${fmt(advL)}<span class="muted" style="font-size:16px;font-weight:400"> / ${fmt(ADV.length)}</span></span><b>${pct(advL / ADV.length)}%</b></div>
+      ${bar(advL, advG, ADV.length)}
+      <p class="muted small">${coreAllStarted() ? 'Unlocked — new words now come from this list.' : 'Starts automatically once every Core word has been introduced. You can still mark any word as learned from the Words tab.'}</p></div>
+    <div class="card"><h2>By HSK level</h2>${lvls.map(x => `<div class="lvl"><div class="row"><span>HSK ${x.l}${x.l === 5 ? ' · Advanced' : ''}</span><span class="muted">${x.a} / ${x.n}</span></div>${bar(x.a, x.b, x.n)}</div>`).join('')}
+      <div class="legend"><span><i style="background:var(--good)"></i>Learned</span><span><i style="background:var(--hard);opacity:.55"></i>Learning</span><span><i style="background:var(--line)"></i>Not started</span></div></div>
+    <div class="card"><h2>Last 14 days</h2>
+      <div class="counts" style="margin-top:0"><div><b>🔥 ${st}</b><span>day streak</span></div><div><b>${S.best}</b><span>best streak</span></div><div><b>${fmt(total)}</b><span>total reviews</span></div></div>
+      <div class="days">${days.map(v => `<div class="${v ? '' : 'zero'}" style="height:${v / mx * 100}%" title="${v}"></div>`).join('')}</div>
+      <div class="daylab"><span>${dl(t - 13)}</span><span>Today</span></div></div>`;
+}
+
+// Settings
+function renderSettings() {
+  const s = S.settings, hasTTS = 'speechSynthesis' in window;
+  $('#view').innerHTML = `
+    <div class="card"><h2>Daily study</h2>
+      <div class="set"><span>New words per day</span><select id="perDay">${[5, 10, 15, 20, 30].map(n => `<option ${n === s.perDay ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="set"><span>Review cards show</span><select id="dir">
+        <option value="zh" ${s.dir === 'zh' ? 'selected' : ''}>Chinese first</option><option value="en" ${s.dir === 'en' ? 'selected' : ''}>English first</option><option value="mix" ${s.dir === 'mix' ? 'selected' : ''}>Mixed</option></select></div>
+      <div class="set"><span>Play audio automatically</span><input type="checkbox" id="autoplay" ${s.autoplay ? 'checked' : ''}></div>
+      <div class="set"><span>Colour pinyin by tone<br><span class="small"><span class="t1">1st</span> · <span class="t2">2nd</span> · <span class="t3">3rd</span> · <span class="t4">4th</span> · <span class="t5">neutral</span></span></span><input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></div>
+      <div class="set"><span>Voice<br><span class="small muted">${!hasTTS ? 'Speech not supported on this browser' : zhVoice ? esc(zhVoice.name) : 'No Chinese voice found — add one in your phone\'s settings (Accessibility › Spoken Content › Voices › Chinese)'}</span></span><button class="btn ghost" style="width:auto;padding:8px 14px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;你好</button></div></div>
+    <div class="card"><h2>Backup</h2><p class="muted small">Your progress is stored only on this phone. Save a backup now and then, or to move to a new phone.</p>
+      <button class="btn ghost" id="exp">Save backup file</button><button class="btn ghost" id="imp">Restore from backup</button>
+      <input type="file" id="impf" accept="application/json,.json" hidden></div>
+    <div class="card"><h2>Reset</h2><button class="btn plain" id="reset" style="color:var(--again)">Erase all progress</button></div>
+    <p class="muted small" style="text-align:center">${fmt(W.length)} words: HSK 2.0 levels 1–5. Word list from the open-source complete-hsk-vocabulary project (MIT licence), based on CC-CEDICT.</p>`;
+  $('#perDay').onchange = e => { s.perDay = +e.target.value; save(); };
+  $('#dir').onchange = e => { s.dir = e.target.value; save(); };
+  $('#autoplay').onchange = e => { s.autoplay = e.target.checked; save(); };
+  $('#tones').onchange = e => { s.tones = e.target.checked; save(); };
+  $('#test').onclick = () => speak('你好');
+  $('#exp').onclick = exportData;
+  $('#imp').onclick = () => $('#impf').click();
+  $('#impf').onchange = importData;
+  $('#reset').onclick = () => {
+    if (confirm('Erase ALL your progress? This cannot be undone. (Save a backup first if unsure.)')) {
+      S = { cards: {}, log: {}, best: 0, settings: S.settings }; save(); toast('Progress erased'); render();
+    }
+  };
+}
+async function exportData() {
+  const name = `mandarin-backup-${dayDate(today()).toISOString().slice(0, 10)}.json`;
+  const blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
+  const file = new File([blob], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Mandarin backup' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function importData(e) {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    const d = JSON.parse(txt);
+    if (!d || typeof d.cards !== 'object') throw new Error('bad');
+    const n = Object.keys(d.cards).length;
+    if (!confirm(`Restore this backup (${n} words started)? It replaces your current progress.`)) return;
+    S = { cards: d.cards, log: d.log || {}, best: d.best || 0, settings: { ...DEFAULT_SETTINGS, ...d.settings } };
+    save(); toast('Backup restored'); render();
+  }).catch(() => toast('That file is not a valid backup')).finally(() => { e.target.value = ''; });
+}
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+// ---------- App frame / PWA ----------
+function setH() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const h = standalone ? Math.max(innerHeight, screen.height) : innerHeight;
+  document.documentElement.style.setProperty('--app-h', h + 'px');
+}
+addEventListener('resize', setH); setH();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !ses) render(); });
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
