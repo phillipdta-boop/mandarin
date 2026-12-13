@@ -72,12 +72,23 @@ function pickVoice() {
   zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+let lastUtt = null; // keep a reference: Safari can drop utterances that get garbage-collected mid-speech
 function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN'; u.rate = 0.8; if (zhVoice) u.voice = zhVoice;
-  speechSynthesis.speak(u);
+  if (!('speechSynthesis' in window)) { toast('Audio is not supported on this browser'); return; }
+  // Ask iOS (Safari 17+) to treat page audio as media playback so it is not silenced by the ringer switch.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
+  if (!zhVoice) pickVoice();
+  const say = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = 0.8; u.volume = 1; if (zhVoice) u.voice = zhVoice;
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast(`Sound didn't play (${e.error}). Check Silent mode is off.`); };
+    lastUtt = u;
+    speechSynthesis.speak(u);
+    if (speechSynthesis.paused) speechSynthesis.resume();
+  };
+  // Safari can silently drop a speak() issued straight after cancel(), so only cancel when something is playing.
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(say, 80); }
+  else say();
 }
 const SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
@@ -139,7 +150,7 @@ function drawCard() {
       <button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button></div>`;
     foot = `<button class="btn" data-act="learnit">Got it — start learning</button>
       <button class="linkbtn" data-act="knowit">I already know this word</button>`;
-    if (S.settings.autoplay) setTimeout(() => speak(w.h), 150);
+    if (S.settings.autoplay) speak(w.h);
   } else {
     const dir = it.dir || (it.dir = S.settings.dir === 'mix' ? (Math.random() < .5 ? 'zh' : 'en') : S.settings.dir);
     const c = S.cards[it.h];
@@ -373,7 +384,7 @@ function renderSettings() {
         <option value="zh" ${s.dir === 'zh' ? 'selected' : ''}>Chinese first</option><option value="en" ${s.dir === 'en' ? 'selected' : ''}>English first</option><option value="mix" ${s.dir === 'mix' ? 'selected' : ''}>Mixed</option></select></div>
       <div class="set"><span>Play audio automatically</span><input type="checkbox" id="autoplay" ${s.autoplay ? 'checked' : ''}></div>
       <div class="set"><span>Colour pinyin by tone<br><span class="small"><span class="t1">1st</span> · <span class="t2">2nd</span> · <span class="t3">3rd</span> · <span class="t4">4th</span> · <span class="t5">neutral</span></span></span><input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></div>
-      <div class="set"><span>Voice<br><span class="small muted">${!hasTTS ? 'Speech not supported on this browser' : zhVoice ? esc(zhVoice.name) : 'No Chinese voice found — add one in your phone\'s settings (Accessibility › Spoken Content › Voices › Chinese)'}</span></span><button class="btn ghost" style="width:auto;padding:8px 14px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;你好</button></div></div>
+      <div class="set"><span>Voice<br><span class="small muted">${!hasTTS ? 'Speech not supported on this browser' : zhVoice ? esc(zhVoice.name) : 'No Chinese voice found — add one in your phone\'s settings (Accessibility › Spoken Content › Voices › Chinese)'}<br>No sound on iPhone? Turn off Silent mode and turn the volume up.</span></span><button class="btn ghost" style="width:auto;padding:8px 14px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;你好</button></div></div>
     <div class="card"><h2>Backup</h2><p class="muted small">Your progress is stored only on this phone. Save a backup now and then, or to move to a new phone.</p>
       <button class="btn ghost" id="exp">Save backup file</button><button class="btn ghost" id="imp">Restore from backup</button>
       <input type="file" id="impf" accept="application/json,.json" hidden></div>
@@ -430,5 +441,17 @@ function setH() {
 addEventListener('resize', setH); setH();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !ses) render(); });
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // When a new version is installed, reload once so the update shows straight away (not mid-session).
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    if (!ses) location.reload(); else toast('Update ready — it will apply next time you open the app');
+  });
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
+// Block pinch-zoom (iOS ignores user-scalable=no)
+document.addEventListener('gesturestart', e => e.preventDefault());
 render();

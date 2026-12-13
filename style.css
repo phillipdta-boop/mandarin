@@ -11,7 +11,8 @@
   :root { --bg: #141312; --card: #201e1c; --ink: #f1ede7; --mute: #9b948c; --line: #34302c;
     --red: #ef4c5e; --red-soft: #3a1c21; --t1: #ff6b6b; --t2: #ffa94d; --t3: #51cf66; --t4: #6ea8fe; --t5: #9b948c; }
 }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--zh); overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -134,7 +135,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Settings */
 .set { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); gap: 12px; }
 .set:last-child { border-bottom: 0; }
-.set select { font-size: 15px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.set select { font-size: 16px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .set input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--red); }
 
 #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 90px); transform: translateX(-50%);
