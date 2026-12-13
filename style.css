@@ -140,3 +140,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 90px); transform: translateX(-50%);
   background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 30; max-width: 90%; text-align: center; }
+
+/* Sentences */
+.sent { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 2px 6px; margin: 6px 0; }
+.sw { display: inline-flex; flex-direction: column; align-items: center; }
+.sw .sp { font-size: 13px; line-height: 1.2; min-height: 1.2em; }
+.sw .sh { font-family: var(--zh); font-size: 28px; line-height: 1.25; }
+.sw.p { margin-left: -6px; }
+.sw.miss .sh { text-decoration: underline; text-decoration-color: var(--hard); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.missdemo { text-decoration: underline; text-decoration-color: var(--hard); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.srow { display: block; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0; text-align: center; }
+.srow .sent { margin: 0 0 2px; } .srow .sw .sh { font-size: 22px; }
+.srow.locked .sh { opacity: .45; } .srow.locked .sw.miss .sh { opacity: .8; }
+.flash.build { justify-content: flex-start; }
+.ans { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 64px; width: 100%; margin: 18px 0 12px;
+  padding: 10px 6px; border-bottom: 2px dashed var(--line); align-items: center; }
+.bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.tile { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 6px 10px; display: inline-flex; flex-direction: column; align-items: center; min-width: 48px; }
+.tile .tp { font-size: 12px; line-height: 1.2; } .tile .th { font-family: var(--zh); font-size: 24px; line-height: 1.25; }
+.res { font-weight: 700; margin: 6px 0 2px; } .res.ok { color: var(--good); } .res.bad { color: var(--again); }

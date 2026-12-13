@@ -15,9 +15,9 @@ let S = load();
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.cards) return { cards: s.cards, log: s.log || {}, best: s.best || 0, settings: { ...DEFAULT_SETTINGS, ...s.settings } };
+    if (s && s.cards) return { cards: s.cards, log: s.log || {}, best: s.best || 0, sent: s.sent || {}, settings: { ...DEFAULT_SETTINGS, ...s.settings } };
   } catch (e) { /* fall through */ }
-  return { cards: {}, log: {}, best: 0, settings: { ...DEFAULT_SETTINGS } };
+  return { cards: {}, log: {}, best: 0, sent: {}, settings: { ...DEFAULT_SETTINGS } };
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
 function today() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / DAY); }
@@ -72,8 +72,25 @@ function pickVoice() {
   zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+// Recorded clips (audio/<codepoints>.mp3, s/<hash>.mp3) play through a normal audio element, which works in
+// iPhone home-screen apps where Web Speech is unreliable. Device speech is only a fallback for text with no clip.
+const audioEl = new Audio(); audioEl.preload = 'auto';
+const audioName = h => 'audio/' + [...h].map(c => c.codePointAt(0).toString(16)).join('-') + '.mp3';
+function fnv(str) { let h = 0x811c9dc5; for (const c of str) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
+const sentAudio = text => 's/' + fnv(text) + '.mp3';
+function playClip(url, text) {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
+  audioEl.pause(); audioEl.src = url;
+  const p = audioEl.play();
+  if (p && p.catch) p.catch(err => {
+    if (err.name === 'NotAllowedError') toast('Tap the speaker to play');
+    else if (err.name !== 'AbortError') speakTTS(text);
+  });
+}
+function speak(text) { playClip(audioName(text), text); }
+function prefetchAudio(urls) { if (navigator.onLine === false) return; urls.forEach(u => fetch(u).catch(() => {})); }
 let lastUtt = null; // keep a reference: Safari can drop utterances that get garbage-collected mid-speech
-function speak(text) {
+function speakTTS(text) {
   if (!('speechSynthesis' in window)) { toast('Audio is not supported on this browser'); return; }
   // Ask iOS (Safari 17+) to treat page audio as media playback so it is not silenced by the ringer switch.
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
@@ -127,6 +144,7 @@ function startSession(extraNew) {
     if (ni < fresh.length) q.push({ h: fresh[ni++], kind: 'intro' });
   }
   if (!q.length) return render();
+  prefetchAudio(q.map(it => audioName(it.h)));
   ses = { q, pos: 0, total: q.length, revealed: false, done: { r: 0, n: 0, again: 0 }, suggest: [], day: t };
   $('#session').hidden = false;
   drawCard();
@@ -222,6 +240,7 @@ function drawDone() {
 }
 
 $('#session').addEventListener('click', e => {
+  if (ses && ses.type === 'sent') return sentClick(e);
   const a = e.target.closest('[data-act],[data-grade]'); if (!a) return;
   const act = a.dataset.act;
   if (a.dataset.grade) return grade(a.dataset.grade);
@@ -241,16 +260,177 @@ $('#session').addEventListener('click', e => {
   if (act === 'more') { ses = null; return startSession(5); }
 });
 document.addEventListener('keydown', e => {
-  if (!ses || e.target.tagName === 'INPUT') return;
+  if (!ses || ses.type === 'sent' || e.target.tagName === 'INPUT') return;
   const it = cur(); if (!it) return;
   if (it.kind === 'intro') { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); introduce(false); } return; }
   if (!ses.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); ses.revealed = true; drawCard(); if (S.settings.autoplay) speak(it.h); }
   else if (ses.revealed && '1234'.includes(e.key)) grade(['again', 'hard', 'good', 'easy'][+e.key - 1]);
 });
 
+// ---------- Sentence lessons ----------
+// A sentence unlocks once every word in it is learned. The whole feature opens at SENT_UNLOCK learned Core words.
+const SENT_UNLOCK = 25;
+const PUNCT = /^[，。？！、：；]$/;
+const SENTS = [];
+SENTENCE_THEMES.forEach((th, ti) => th.s.forEach(([zh, en]) => {
+  const toks = zh.split(' ').map(t => {
+    const [w, p] = t.split('|'), punct = PUNCT.test(w);
+    return { w, punct, p: punct ? '' : (p || (BYH[w] ? BYH[w].p : '')) };
+  });
+  const text = toks.map(t => t.w).join('');
+  SENTS.push({ id: text, text, toks, en, theme: ti, words: [...new Set(toks.filter(t => !t.punct).map(t => t.w))] });
+}));
+const SBYID = Object.fromEntries(SENTS.map(x => [x.id, x]));
+if (!S.sent) S.sent = {};
+
+const isLearned = w => !!(S.cards[w] && S.cards[w].learned);
+const sentMissing = x => x.words.filter(w => !isLearned(w));
+const sentReady = x => sentMissing(x).length === 0;
+const sentsOpen = () => countLearned(CORE) >= SENT_UNLOCK;
+function sentDue() {
+  const t = today();
+  return SENTS.filter(x => sentReady(x) && S.sent[x.id] && S.sent[x.id].due <= t);
+}
+function sentNew() { return SENTS.filter(x => sentReady(x) && !S.sent[x.id]); }
+
+function sentHTML(x, opts = {}) {
+  const tone = S.settings.tones ? '' : ' notone';
+  return `<div class="sent${tone}">${x.toks.map(t => t.punct
+    ? `<span class="sw p"><span class="sp">&nbsp;</span><span class="sh">${esc(t.w)}</span></span>`
+    : `<span class="sw${opts.missing && !isLearned(t.w) ? ' miss' : ''}"><span class="sp">${opts.noPy ? '&nbsp;' : pyHTML(t.p)}</span><span class="sh">${esc(t.w)}</span></span>`).join('')}</div>`;
+}
+
+function sentTodayCard() {
+  const L = countLearned(CORE);
+  if (!sentsOpen()) return `<div class="card"><h2>Sentence lessons</h2><p class="muted small" style="margin:0 0 8px">Unlock at ${SENT_UNLOCK} learned Core words — then real sentences open up as you learn the words in them.</p>
+    <div class="bar"><i class="l" style="width:${L / SENT_UNLOCK * 100}%"></i></div><p class="small muted" style="margin:6px 0 0">${L} / ${SENT_UNLOCK}</p></div>`;
+  const due = sentDue().length, nw = sentNew().length, open = SENTS.filter(sentReady).length;
+  return `<div class="card"><h2>Sentence lessons</h2><p class="muted small" style="margin:0 0 12px">${open} of ${SENTS.length} sentences unlocked from your learned words${due || nw ? ` · ${due} to review, ${nw} new` : ''}.</p>
+    ${due || nw ? `<button class="btn" id="sgo">Practise sentences</button>` : `<button class="btn ghost" id="sview">See what's next</button>`}</div>`;
+}
+function sentProgressCard() {
+  const open = SENTS.filter(sentReady).length, done = Object.keys(S.sent).filter(k => SBYID[k]).length;
+  return `<div class="card"><h2>Sentence lessons</h2>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:28px;font-weight:700">${open}<span class="muted" style="font-size:16px;font-weight:400"> / ${SENTS.length} unlocked</span></span><span class="muted small">${done} practised</span></div>
+    <div class="bar"><i class="l" style="width:${done / SENTS.length * 100}%"></i><i class="g" style="width:${(open - done) / SENTS.length * 100}%"></i></div>
+    <p class="muted small">${sentsOpen() ? 'Each sentence unlocks when you have learned every word in it.' : `Opens at ${SENT_UNLOCK} learned Core words.`}</p></div>`;
+}
+
+function renderSentences() {
+  const L = countLearned(CORE);
+  let head;
+  if (!sentsOpen()) head = `<div class="card"><h2>Locked for now</h2><p class="muted small">Sentence lessons open at <b>${SENT_UNLOCK} learned Core words</b> (you have ${L}). After that, each sentence below unlocks as soon as you've learned all of its words. Words you still need are <span class="missdemo">underlined</span>.</p>
+    <div class="bar"><i class="l" style="width:${L / SENT_UNLOCK * 100}%"></i></div></div>`;
+  else {
+    const due = sentDue().length, nw = sentNew().length;
+    head = `<div class="card"><div class="counts" style="margin-top:0"><div><b>${SENTS.filter(sentReady).length}</b><span>unlocked</span></div><div><b>${due}</b><span>to review</span></div><div><b>${nw}</b><span>new</span></div></div>
+      ${due || nw ? `<button class="btn" id="sgo2">Practise sentences</button>` : `<p class="muted small" style="margin:0">Nothing to practise right now — keep learning words to unlock more.</p>`}</div>`;
+  }
+  $('#view').innerHTML = head + SENTENCE_THEMES.map((th, ti) => {
+    const xs = SENTS.filter(x => x.theme === ti), open = xs.filter(sentReady).length;
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(th.t)}</h2><span class="muted small">${open} / ${xs.length}</span></div>
+      ${xs.map(x => {
+        const ready = sentsOpen() && sentReady(x), miss = sentMissing(x);
+        return `<button class="srow${ready ? '' : ' locked'}" data-sid="${esc(x.id)}">${sentHTML(x, { missing: true, noPy: !ready })}
+          <div class="small muted">${ready ? esc(x.en) : miss.length ? `Learn first: ${miss.map(esc).join(' · ')}` : `Unlocks at ${SENT_UNLOCK} learned words`}</div></button>`;
+      }).join('')}</div>`;
+  }).join('');
+  const b = $('#sgo2'); if (b) b.onclick = () => startSentSession();
+  $('#view').querySelectorAll('.srow').forEach(r => r.onclick = () => {
+    const x = SBYID[r.dataset.sid];
+    if (sentsOpen() && sentReady(x)) playClip(sentAudio(x.text), x.text);
+    else openWord(sentMissing(x)[0] || x.words[0]);
+  });
+}
+
+// Practice: new sentences are shown (read + listen) then rebuilt from word tiles; due ones are rebuilt directly.
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startSentSession() {
+  const due = sentDue().sort((a, b) => S.sent[a.id].due - S.sent[b.id].due).slice(0, 8);
+  const fresh = sentNew().slice(0, due.length >= 6 ? 2 : 4);
+  const q = [];
+  fresh.forEach(x => q.push({ id: x.id, mode: 'read' }));
+  due.forEach(x => q.push({ id: x.id, mode: 'build' }));
+  fresh.forEach(x => q.push({ id: x.id, mode: 'build', first: true }));
+  if (!q.length) return render();
+  prefetchAudio([...new Set(q.map(it => sentAudio(SBYID[it.id].text)))]);
+  ses = { type: 'sent', q, pos: 0, total: q.length, done: { ok: 0, miss: 0, n: fresh.length }, retried: {} };
+  $('#session').hidden = false; drawSent();
+}
+function sentFoot(inner) { return `<div class="s-foot">${inner}</div>`; }
+function drawSent() {
+  if (ses.pos >= ses.q.length) return drawSentDone();
+  const it = ses.q[ses.pos], x = SBYID[it.id];
+  const top = `<div class="s-top"><button class="x" data-act="close" aria-label="Close">×</button><div class="bar"><i style="width:${Math.round(ses.pos / ses.total * 100)}%"></i></div><span class="left">${ses.q.length - ses.pos}</span></div>`;
+  let body, foot;
+  const words = x.toks.filter(t => !t.punct);
+  if (it.mode === 'read' || words.length < 2) {
+    body = `<div class="flash"><span class="tag new">${it.mode === 'read' ? 'New sentence' : 'Sentence'}</span>${sentHTML(x)}<div class="mean" style="margin-top:12px">${esc(x.en)}</div>
+      <button class="speak" data-act="sspeak" aria-label="Play audio">${SPK}</button></div>`;
+    foot = it.mode === 'read' ? `<button class="btn" data-act="snext">Next</button>` : `<button class="btn" data-act="sgood">Got it</button>`;
+  } else {
+    if (!it.bank) { it.bank = shuffle(words.map((t, i) => ({ ...t, k: i }))); it.ans = []; it.result = null; }
+    const tile = (t, where) => `<button class="tile" data-tile="${where}:${t.k}"><span class="tp">${S.settings.tones ? pyHTML(t.p) : esc(t.p)}</span><span class="th">${esc(t.w)}</span></button>`;
+    const resultHTML = it.result == null ? '' : it.result
+      ? `<div class="res ok">✓ Correct</div>${sentHTML(x)}`
+      : `<div class="res bad">Not quite — the answer is:</div>${sentHTML(x)}`;
+    body = `<div class="flash build"><span class="tag">Build the sentence</span>
+      <div class="mean q" style="margin-top:22px">${esc(x.en)}</div>
+      <div class="ans">${it.ans.map(t => tile(t, 'a')).join('') || '<span class="muted small">Tap the words in order</span>'}</div>
+      ${it.result == null ? `<div class="bank">${it.bank.map(t => tile(t, 'b')).join('')}</div>` : resultHTML + `<button class="speak" data-act="sspeak" aria-label="Play audio">${SPK}</button>`}</div>`;
+    foot = it.result == null
+      ? `<button class="btn" data-act="scheck" ${it.bank.length ? 'disabled style="opacity:.45"' : ''}>Check</button><button class="linkbtn" data-act="sshow">Show me the answer</button>`
+      : `<button class="btn" data-act="${it.result ? 'sgood' : 'sagain'}">Continue</button>`;
+  }
+  $('#session').innerHTML = top + `<div class="s-body">${body}</div>` + sentFoot(foot);
+  if ((it.mode === 'read' || words.length < 2) && S.settings.autoplay && !it.played) { it.played = true; playClip(sentAudio(x.text), x.text); }
+}
+function sentGrade(ok) {
+  const it = ses.q[ses.pos], t = today();
+  const c = S.sent[it.id] || (S.sent[it.id] = { iv: 0, due: t, reps: 0, lapses: 0, s: t });
+  if (ok) { c.iv = c.iv ? Math.min(365, Math.max(c.iv + 1, Math.round(c.iv * 2.5))) : 1; c.due = t + c.iv; c.reps++; ses.done.ok++; }
+  else {
+    if (c.iv) c.lapses++; c.iv = 0; c.due = t; ses.done.miss++;
+    if (!ses.retried[it.id]) { ses.retried[it.id] = 1; ses.q.push({ id: it.id, mode: 'build' }); ses.total++; }
+  }
+  logDay(t).r++; save(); ses.pos++; drawSent();
+}
+function sentClick(e) {
+  const a = e.target.closest('[data-act],[data-tile]'); if (!a) return;
+  const it = ses.q[ses.pos], x = it && SBYID[it.id];
+  if (a.dataset.tile) {
+    if (it.result != null) return;
+    const [where, k] = a.dataset.tile.split(':'), from = where === 'b' ? it.bank : it.ans, to = where === 'b' ? it.ans : it.bank;
+    const i = from.findIndex(t => t.k === +k); if (i < 0) return;
+    to.push(from.splice(i, 1)[0]); return drawSent();
+  }
+  const act = a.dataset.act;
+  if (act === 'close') return endSession();
+  if (act === 'sspeak') { e.stopPropagation(); return playClip(sentAudio(x.text), x.text); }
+  if (act === 'snext') {
+    const t = today();
+    if (!S.sent[it.id]) { S.sent[it.id] = { iv: 0, due: t, reps: 0, lapses: 0, s: t }; save(); }
+    ses.pos++; return drawSent();
+  }
+  if (act === 'scheck' && !it.bank.length) {
+    const target = x.toks.filter(t => !t.punct).map(t => t.w).join('');
+    it.result = it.ans.map(t => t.w).join('') === target;
+    drawSent(); return playClip(sentAudio(x.text), x.text);
+  }
+  if (act === 'sshow') { it.result = false; it.ans = []; it.bank = []; drawSent(); return playClip(sentAudio(x.text), x.text); }
+  if (act === 'sgood') return sentGrade(true);
+  if (act === 'sagain') return sentGrade(false);
+}
+function drawSentDone() {
+  $('#session').innerHTML = `<div class="s-top"><button class="x" data-act="close" aria-label="Close">×</button><div class="bar"><i style="width:100%"></i></div><span class="left">0</span></div>
+    <div class="s-body"><div class="done"><div class="big">💬</div><h2>Sentences done</h2>
+    <p class="muted">${ses.done.n} new · ${ses.done.ok} correct${ses.done.miss ? ` · ${ses.done.miss} to try again later` : ''}</p></div></div>
+    ${sentFoot(`<button class="btn" data-act="close">Done</button>`)}`;
+}
+
 // ---------- Tabs ----------
 let tab = 'today';
-const titles = { today: 'Today', words: 'Words', progress: 'Progress', settings: 'Settings' };
+const titles = { today: 'Today', words: 'Words', sentences: 'Sentences', progress: 'Progress', settings: 'Settings' };
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   tab = b.dataset.tab; render(); $('#view').scrollTop = 0;
@@ -260,7 +440,7 @@ function render() {
   $('#title').textContent = titles[tab];
   const st = streak();
   $('#streak').hidden = !st; $('#streak').textContent = `🔥 ${st}`;
-  ({ today: renderToday, words: renderWords, progress: renderProgress, settings: renderSettings })[tab]();
+  ({ today: renderToday, words: renderWords, sentences: renderSentences, progress: renderProgress, settings: renderSettings })[tab]();
 }
 
 function ring(val, max, label) {
@@ -288,8 +468,11 @@ function renderToday() {
       <div class="counts"><div><b>${due}</b><span>to review</span></div><div><b>${nl}</b><span>new today</span></div><div><b>${lg.r}</b><span>done today</span></div></div>
       ${action}</div>
     ${nextWords.length ? `<div class="card"><h2>Coming up today</h2>${nextWords.map(h => `<div class="row" style="padding:4px 0"><span class="zh" style="font-size:22px;min-width:2.6em">${esc(h)}</span><span class="muted small">${esc(BYH[h].m)}</span></div>`).join('')}</div>` : ''}
+    ${sentTodayCard()}
     <div class="card small muted">Each day: review words that are due, then learn ${S.settings.perDay} new ones. Grade yourself honestly — words you find easy come back less often. After you recall a word with a week's gap, you'll be asked to confirm it as <b>learned</b>.</div>`;
   const go = $('#go'); if (go) go.onclick = () => startSession();
+  const sg = $('#sgo'); if (sg) sg.onclick = () => startSentSession();
+  const sv = $('#sview'); if (sv) sv.onclick = () => { tab = 'sentences'; render(); };
   const ex = $('#extra'); if (ex) ex.onclick = () => startSession(5);
 }
 
@@ -366,6 +549,7 @@ function renderProgress() {
       <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:28px;font-weight:700">${fmt(advL)}<span class="muted" style="font-size:16px;font-weight:400"> / ${fmt(ADV.length)}</span></span><b>${pct(advL / ADV.length)}%</b></div>
       ${bar(advL, advG, ADV.length)}
       <p class="muted small">${coreAllStarted() ? 'Unlocked — new words now come from this list.' : 'Starts automatically once every Core word has been introduced. You can still mark any word as learned from the Words tab.'}</p></div>
+    ${sentProgressCard()}
     <div class="card"><h2>By HSK level</h2>${lvls.map(x => `<div class="lvl"><div class="row"><span>HSK ${x.l}${x.l === 5 ? ' · Advanced' : ''}</span><span class="muted">${x.a} / ${x.n}</span></div>${bar(x.a, x.b, x.n)}</div>`).join('')}
       <div class="legend"><span><i style="background:var(--good)"></i>Learned</span><span><i style="background:var(--hard);opacity:.55"></i>Learning</span><span><i style="background:var(--line)"></i>Not started</span></div></div>
     <div class="card"><h2>Last 14 days</h2>
@@ -376,7 +560,7 @@ function renderProgress() {
 
 // Settings
 function renderSettings() {
-  const s = S.settings, hasTTS = 'speechSynthesis' in window;
+  const s = S.settings;
   $('#view').innerHTML = `
     <div class="card"><h2>Daily study</h2>
       <div class="set"><span>New words per day</span><select id="perDay">${[5, 10, 15, 20, 30].map(n => `<option ${n === s.perDay ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
@@ -384,7 +568,7 @@ function renderSettings() {
         <option value="zh" ${s.dir === 'zh' ? 'selected' : ''}>Chinese first</option><option value="en" ${s.dir === 'en' ? 'selected' : ''}>English first</option><option value="mix" ${s.dir === 'mix' ? 'selected' : ''}>Mixed</option></select></div>
       <div class="set"><span>Play audio automatically</span><input type="checkbox" id="autoplay" ${s.autoplay ? 'checked' : ''}></div>
       <div class="set"><span>Colour pinyin by tone<br><span class="small"><span class="t1">1st</span> · <span class="t2">2nd</span> · <span class="t3">3rd</span> · <span class="t4">4th</span> · <span class="t5">neutral</span></span></span><input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></div>
-      <div class="set"><span>Voice<br><span class="small muted">${!hasTTS ? 'Speech not supported on this browser' : zhVoice ? esc(zhVoice.name) : 'No Chinese voice found — add one in your phone\'s settings (Accessibility › Spoken Content › Voices › Chinese)'}<br>No sound on iPhone? Turn off Silent mode and turn the volume up.</span></span><button class="btn ghost" style="width:auto;padding:8px 14px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;你好</button></div></div>
+      <div class="set"><span>Voice<br><span class="small muted">Recorded Mandarin voice (Xiaoxiao). No sound? Check the volume and that Silent mode is off.</span></span><button class="btn ghost" style="width:auto;padding:8px 14px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;谢谢</button></div></div>
     <div class="card"><h2>Backup</h2><p class="muted small">Your progress is stored only on this phone. Save a backup now and then, or to move to a new phone.</p>
       <button class="btn ghost" id="exp">Save backup file</button><button class="btn ghost" id="imp">Restore from backup</button>
       <input type="file" id="impf" accept="application/json,.json" hidden></div>
@@ -394,13 +578,13 @@ function renderSettings() {
   $('#dir').onchange = e => { s.dir = e.target.value; save(); };
   $('#autoplay').onchange = e => { s.autoplay = e.target.checked; save(); };
   $('#tones').onchange = e => { s.tones = e.target.checked; save(); };
-  $('#test').onclick = () => speak('你好');
+  $('#test').onclick = () => speak('谢谢');
   $('#exp').onclick = exportData;
   $('#imp').onclick = () => $('#impf').click();
   $('#impf').onchange = importData;
   $('#reset').onclick = () => {
     if (confirm('Erase ALL your progress? This cannot be undone. (Save a backup first if unsure.)')) {
-      S = { cards: {}, log: {}, best: 0, settings: S.settings }; save(); toast('Progress erased'); render();
+      S = { cards: {}, log: {}, best: 0, sent: {}, settings: S.settings }; save(); toast('Progress erased'); render();
     }
   };
 }
@@ -421,7 +605,7 @@ function importData(e) {
     if (!d || typeof d.cards !== 'object') throw new Error('bad');
     const n = Object.keys(d.cards).length;
     if (!confirm(`Restore this backup (${n} words started)? It replaces your current progress.`)) return;
-    S = { cards: d.cards, log: d.log || {}, best: d.best || 0, settings: { ...DEFAULT_SETTINGS, ...d.settings } };
+    S = { cards: d.cards, log: d.log || {}, best: d.best || 0, sent: d.sent || {}, settings: { ...DEFAULT_SETTINGS, ...d.settings } };
     save(); toast('Backup restored'); render();
   }).catch(() => toast('That file is not a valid backup')).finally(() => { e.target.value = ''; });
 }

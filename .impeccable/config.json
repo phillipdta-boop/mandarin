@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "A:/Claude Code/mandarin-app/index.html"
+        ],
+        "createdAt": "2026-12-13T12:18:28.533Z",
+        "reason": "Intentional paper-and-ink palette with Chinese red; user tested the shipped app and said it looks great (2026-12-13)"
+      }
+    ]
+  }
+}

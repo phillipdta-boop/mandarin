@@ -3,9 +3,19 @@
 const fs = require('fs'), path = require('path');
 const [dir, out] = process.argv.slice(2);
 const OV = Object.fromEntries('大 dà|的 de|东西 dōng xi|都 dōu|读 dú|多少 duō shao|个 gè|好 hǎo|喝 hē|和 hé|会 huì|几 jǐ|看 kàn|了 le|吗 ma|没 méi|哪 nǎ|那 nà|呢 ne|上 shàng|少 shǎo|听 tīng|喂 wèi|吧 ba|比 bǐ|便宜 pián yi|别 bié|得 de|告诉 gào su|给 gěi|还 hái|好吃 hǎo chī|号 hào|累 lèi|离 lí|女人 nǚ rén|妻子 qī zi|为 wèi|要 yào|远 yuǎn|长 cháng|着 zhe|啊 a|把 bǎ|草 cǎo|差 chà|地 de|地方 dì fang|分 fēn|更 gèng|故事 gù shi|过去 guò qù|角 jiǎo|脚 jiǎo|教 jiāo|难 nán|鸟 niǎo|胖 pàng|骑 qí|刷 shuā|万 wàn|只 zhǐ|种 zhǒng|场 chǎng|大夫 dài fu|弹 tán|当 dāng|当时 dāng shí|底 dǐ|发 fā|干 gàn|过 guò|汗 hàn|好处 hǎo chu|假 jiǎ|结果 jié guǒ|精神 jīng shen|俩 liǎ|弄 nòng|起来 qǐ lai|省 shěng|汤 tāng|趟 tàng|行 xíng|页 yè|与 yǔ|脏 zāng|重点 zhòng diǎn|赚 zhuàn|唉 ài|薄 báo|背 bèi|便 biàn|朝 cháo|乘 chéng|冲 chōng|臭 chòu|大方 dà fang|挡 dǎng|倒 dǎo|地道 dì dao|盖 gài|哈 hā|横 héng|节 jié|结实 jiē shi|尽量 jǐn liàng|卷 juǎn|露 lù|摸 mō|匹 pǐ|片 piàn|浅 qiǎn|抢 qiǎng|切 qiē|圈 quān|提 tí|土地 tǔ dì|吐 tǔ|歪 wāi|系 xì|吓 xià|乙 yǐ|晕 yūn|涨 zhǎng|正 zhèng|重 zhòng'.split('|').map(x => { const i = x.indexOf(' '); return [x.slice(0, i), x.slice(i + 1)]; }));
+// Everyday words the HSK 2.0 source list leaves out (it lists 说话 but not 说, etc.). [hanzi, pinyin, meaning, level, frequency rank]
+const EXTRA = [
+  ['说', 'shuō', 'to speak; to say; to talk', 1, 60], ['没有', 'méi yǒu', "not have; there isn't; haven't (done)", 1, 50],
+  ['天', 'tiān', 'day; sky', 1, 200], ['哪儿', 'nǎr', 'where?', 1, 400], ['这儿', 'zhèr', 'here', 1, 450], ['那儿', 'nàr', 'there', 1, 460],
+  ['一点儿', 'yī diǎnr', 'a little; a bit', 1, 500], ['饭', 'fàn', 'meal; cooked rice; food', 1, 650], ['今年', 'jīn nián', 'this year', 1, 700],
+  ['一下', 'yī xià', '(after a verb) briefly; a bit; give it a go', 2, 300], ['晚', 'wǎn', 'late; evening', 2, 600], ['杯', 'bēi', 'cup; glass (measure word)', 2, 900],
+  ['有点儿', 'yǒu diǎnr', 'a little; somewhat (often negative)', 3, 500], ['头', 'tóu', 'head', 3, 700], ['感兴趣', 'gǎn xìng qù', 'to be interested (in)', 3, 900],
+];
 const rows = []; const seen = new Set();
 for (let lvl = 1; lvl <= 5; lvl++) {
   const list = JSON.parse(fs.readFileSync(path.join(dir, lvl + '.json'), 'utf8'));
+  for (const e of EXTRA.filter(e => e[3] === lvl)) if (!list.some(w => w.simplified === e[0]))
+    list.push({ simplified: e[0], frequency: e[4], forms: [{ transcriptions: { pinyin: e[1] }, meanings: [e[2]] }] });
   list.sort((a, b) => (a.frequency || 1e9) - (b.frequency || 1e9));
   for (const w of list) {
     if (seen.has(w.simplified)) continue; seen.add(w.simplified);
