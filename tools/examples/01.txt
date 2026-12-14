@@ -1,0 +1,311 @@
+# word | how it's used | example 1 | English | example 2 | English     (override a reading with 字{pīnyīn})
+的 | Joins a describer to a noun, or marks "'s" (possession). | 这是我的书。 | This is my book. | 我喜欢红的。 | I like the red one.
+了 | After a verb: the action is done. End of sentence: something has changed. | 我吃了。 | I've eaten. | 下雨了。 | It's started raining.
+我 | "I / me". Add 的 for "my". | 我是学生。 | I am a student. | 你认识我吗？ | Do you know me?
+是 | "To be" between two nouns. Not used before adjectives (say 很 instead). | 他是我朋友。 | He is my friend. | 你是老师吗？ | Are you a teacher?
+你 | "You" (one person, informal). Polite form is 您. | 你好吗？ | How are you? | 我想你。 | I miss you.
+在 | "At / in" a place, or before a verb: "in the middle of doing". | 我在家。 | I'm at home. | 他在吃饭。 | He's eating.
+不 | "Not" for the present or future. Use 没 for the past. | 我不喝咖啡。 | I don't drink coffee. | 我不知道。 | I don't know.
+有 | "To have" and "there is / are". Negative is 没有. | 我有一个哥哥。 | I have an older brother. | 这儿有一个超市。 | There's a supermarket here.
+他 | "He / him". | 他是谁？ | Who is he? | 我给他打电话。 | I'll call him.
+这 | "This". Usually with a measure word: 这个, 这本. | 这是什么？ | What is this? | 这个很好吃。 | This one is delicious.
+个 | The general measure word between a number (or 这/那) and a noun. | 一个人 | one person | 我要两个苹果。 | I'd like two apples.
+和 | "And" between nouns, or "with" someone. Not used to join sentences. | 我和你 | you and me | 我和朋友去看电影。 | I'm going to a film with a friend.
+人 | "Person / people". Also a nationality: 中国人. | 这儿人很多。 | There are lots of people here. | 你是哪国人？ | Which country are you from?
+我们 | "We / us". | 我们走吧。 | Let's go. | 我们是同学。 | We're classmates.
+好 | "Good / well", and "OK!" when agreeing. | 好的，没问题。 | OK, no problem. | 这个电影很好看。 | This film is really good.
+一 | "One". Also "a" before a measure word: 一杯水. | 我要一杯水。 | I'd like a glass of water. | 等一下。 | Wait a moment.
+会 | "Can" (a learned skill) and "will / likely to". | 你会说汉语吗？ | Can you speak Chinese? | 明天会下雨。 | It will rain tomorrow.
+都 | "All / both". Comes before the verb, after the people it covers. | 我们都是学生。 | We're all students. | 你们都来吗？ | Are you all coming?
+上 | "On / above", "go up / get on", and "last" (上个月). | 书在桌子上。 | The book is on the table. | 我上个月去了北京。 | I went to Beijing last month.
+来 | "To come". Also offers to do something: 我来! "Let me". | 你什么时候来？ | When are you coming? | 我来帮你。 | Let me help you.
+很 | "Very", but often just links you to an adjective (我很好 = I'm well). | 我很忙。 | I'm busy. | 今天很冷。 | It's cold today.
+去 | "To go (to)". Put the place right after it. | 我去商店。 | I'm going to the shop. | 你想去哪儿？ | Where do you want to go?
+她 | "She / her". Sounds the same as 他. | 她是我姐姐。 | She's my older sister. | 我很喜欢她。 | I really like her.
+想 | "Want to / would like to", and "to miss / think about". | 我想喝茶。 | I'd like some tea. | 我很想家。 | I really miss home.
+能 | "Can / be able to" (possible or allowed). | 你能帮我吗？ | Can you help me? | 我今天不能去。 | I can't go today.
+那 | "That", and "then / in that case" at the start of a sentence. | 那是谁的？ | Whose is that? | 那我们走吧。 | Then let's go.
+没有 | "Don't have / there isn't", and "didn't / haven't" for past actions. | 我没有钱。 | I don't have any money. | 我还没有吃饭。 | I haven't eaten yet.
+看 | "To look / watch / read", and "to visit" someone. | 我在看电视。 | I'm watching TV. | 我想去看朋友。 | I want to go and see a friend.
+做 | "To do / make". 做饭 = cook. Asks about jobs: 你做什么工作？ | 你在做什么？ | What are you doing? | 我妈妈做饭很好吃。 | My mum's cooking is delicious.
+什么 | "What". Goes where the answer would go. | 你叫什么名字？ | What's your name? | 你想吃什么？ | What do you want to eat?
+点 | "O'clock" for time, and "to order" food. 一点儿 = a little. | 现在几点？ | What time is it? | 我们点菜吧。 | Let's order.
+说 | "To say / speak". 说汉语 = speak Chinese. | 你说什么？ | What did you say? | 我会说一点儿汉语。 | I can speak a little Chinese.
+没 | Short for 没有: "didn't / haven't" and "don't have". | 我没去。 | I didn't go. | 没问题！ | No problem!
+大 | "Big", and "old" for age: 你多大？ | 这个房间很大。 | This room is big. | 你多大了？ | How old are you?
+下 | "Down / below", "get off", and "next" (下个星期). | 我们下个星期见。 | See you next week. | 我在这儿下车。 | I'll get off here.
+里 | "Inside". Follows the place: 家里 = at home. | 房间里有人吗？ | Is there anyone in the room? | 钱在包里。 | The money is in the bag.
+现在 | "Now". Goes at the start or before the verb. | 现在几点了？ | What time is it now? | 我现在很忙。 | I'm busy right now.
+年 | "Year". 今年 this year, 去年 last year, 明年 next year. | 我在这儿住了三年。 | I've lived here for three years. | 新年快乐！ | Happy New Year!
+多 | "Many / much", and "how" in questions (多大, 多远). | 人太多了。 | There are too many people. | 你多大？ | How old are you?
+吗 | Put at the end to turn a statement into a yes/no question. | 你好吗？ | How are you? | 你是中国人吗？ | Are you Chinese?
+太 | "Too / so", usually with 了: 太好了! | 太贵了！ | That's too expensive! | 太好了！ | Great!
+呢 | Bounces a question back: "and you?", or asks "where is …?". | 我很好，你呢？ | I'm fine, and you? | 我的手机呢？ | Where's my phone?
+小 | "Small / little", and "young". | 这件衣服太小了。 | This piece of clothing is too small. | 我小时候住在北京。 | I lived in Beijing when I was little.
+时候 | "Time / when". Pattern: …的时候 = "when …". | 你什么时候回来？ | When are you coming back? | 我吃饭的时候不看手机。 | I don't look at my phone when I eat.
+工作 | Both a verb "to work" and a noun "job". | 我在医院工作。 | I work at a hospital. | 你做什么工作？ | What do you do for work?
+家 | "Home / family". Also counts shops: 一家饭馆. | 我回家了。 | I'm going home. | 你家有几口人？ | How many people are in your family?
+怎么 | "How", and "how come / why" (surprise). | 这个字怎么读？ | How do you read this character? | 你怎么来了？ | How come you're here?
+爱 | "To love", also "to love doing" something. | 我爱你。 | I love you. | 她很爱看书。 | She loves reading.
+喜欢 | "To like", followed by a noun or a verb. | 我喜欢你。 | I like you. | 你喜欢吃什么？ | What do you like to eat?
+吃 | "To eat". 吃饭 = have a meal. | 你吃饭了吗？ | Have you eaten? | 我不吃肉。 | I don't eat meat.
+谁 | "Who". Goes where the answer would go. | 他是谁？ | Who is he? | 这是谁的手机？ | Whose phone is this?
+今天 | "Today". Usually first in the sentence. | 今天很热。 | It's hot today. | 今天你忙吗？ | Are you busy today?
+月 | "Month". 一月 = January, 一个月 = one month. | 我的生日是五月。 | My birthday is in May. | 我学了三个月汉语。 | I've studied Chinese for three months.
+几 | "How many" for small numbers, and "a few". | 你有几个孩子？ | How many children do you have? | 现在几点？ | What time is it?
+听 | "To listen / hear". 听说 = "I've heard that". | 我喜欢听音乐。 | I like listening to music. | 你听懂了吗？ | Did you understand?
+开 | "To open", "to turn on", and "to drive". | 请开门。 | Please open the door. | 我开车去上班。 | I drive to work.
+叫 | "To be called", and "to call (for)" someone. | 我叫大卫。 | My name is David. | 请叫医生！ | Please call a doctor!
+天 | "Day", and "sky". 每天 = every day. | 我每天跑步。 | I run every day. | 我在北京住了三天。 | I stayed in Beijing for three days.
+请 | "Please …", and "to invite / treat" someone. | 请坐。 | Please sit down. | 今天我请你吃饭。 | Today dinner's on me.
+钱 | "Money". 多少钱 = how much? | 这个多少钱？ | How much is this? | 我没有钱了。 | I've run out of money.
+本 | Measure word for books and notebooks. | 我买了两本书。 | I bought two books. | 这本书很有意思。 | This book is interesting.
+回 | "To return / go back", and "to reply". | 我想回家。 | I want to go home. | 我晚上回你。 | I'll reply to you tonight.
+东西 | "Thing / stuff". 买东西 = go shopping. | 我去买东西。 | I'm going shopping. | 这是什么东西？ | What is this thing?
+三 | "Three". | 我有三个孩子。 | I have three children. | 三点见。 | See you at three.
+买 | "To buy". Opposite of 卖 (sell), which has a different tone. | 我想买这个。 | I want to buy this. | 你买了什么？ | What did you buy?
+岁 | "Years old". | 我今年三十岁。 | I'm thirty this year. | 你孩子几岁了？ | How old is your child?
+朋友 | "Friend". 男朋友 / 女朋友 = boyfriend / girlfriend. | 他是我的好朋友。 | He's my good friend. | 你有女朋友吗？ | Do you have a girlfriend?
+住 | "To live / stay" somewhere. Often 住在 + place. | 你住在哪儿？ | Where do you live? | 我住在宾馆。 | I'm staying at a hotel.
+水 | "Water". | 请给我一杯水。 | Please give me a glass of water. | 我要喝水。 | I need to drink some water.
+写 | "To write". | 这个字怎么写？ | How do you write this character? | 请写你的名字。 | Please write your name.
+日 | "Day / date" in writing (说 号 in speech). 生日 = birthday. | 今天是五月一日。 | Today is the 1st of May. | 生日快乐！ | Happy birthday!
+哪儿 | "Where". Goes where the place would go. | 洗手间在哪儿？ | Where is the toilet? | 你去哪儿？ | Where are you going?
+喝 | "To drink". | 你想喝什么？ | What would you like to drink? | 我不喝酒。 | I don't drink alcohol.
+学校 | "School". | 我在学校学习。 | I study at school. | 学校离这儿远吗？ | Is the school far from here?
+坐 | "To sit", and "to take" a bus, train or plane. | 请坐。 | Please sit down. | 我坐地铁去。 | I'll take the subway.
+这儿 | "Here". | 我住在这儿。 | I live here. | 这儿有洗手间吗？ | Is there a toilet here?
+那儿 | "There". | 你在那儿做什么？ | What are you doing there? | 我们去那儿吃饭吧。 | Let's go there to eat.
+认识 | "To know" a person or place, "to meet". | 认识你很高兴。 | Nice to meet you. | 你认识他吗？ | Do you know him?
+分钟 | "Minute(s)" as a length of time. | 等我五分钟。 | Give me five minutes. | 走路十分钟就到。 | It's ten minutes on foot.
+明天 | "Tomorrow". | 明天见！ | See you tomorrow! | 明天你有时间吗？ | Are you free tomorrow?
+四 | "Four". | 我们家有四口人。 | There are four people in our family. | 四点开会。 | The meeting is at four.
+块 | Spoken word for yuan (money), and a measure word for pieces. | 这个十块钱。 | This is ten yuan. | 我要一块蛋糕。 | I'd like a piece of cake.
+一点儿 | "A little / a bit". After a verb or adjective. | 我会说一点儿汉语。 | I can speak a little Chinese. | 请说慢一点儿。 | Please speak a bit more slowly.
+谢谢 | "Thank you". | 谢谢你！ | Thank you! | 谢谢你的帮助。 | Thanks for your help.
+多少 | "How many / how much", for any amount. | 多少钱？ | How much is it? | 你们班有多少人？ | How many people are in your class?
+妈妈 | "Mum". | 我妈妈是老师。 | My mum is a teacher. | 我给妈妈打电话。 | I'm calling my mum.
+少 | "Few / little", and "less". | 这儿人很少。 | There are very few people here. | 你少喝点儿酒。 | Drink a bit less.
+电影 | "Film / movie". | 我们去看电影吧。 | Let's go and see a film. | 这个电影怎么样？ | How is this film?
+哪 | "Which". 哪儿 = where. | 你是哪国人？ | Which country are you from? | 你喜欢哪个？ | Which one do you like?
+昨天 | "Yesterday". | 昨天我很累。 | I was very tired yesterday. | 你昨天去哪儿了？ | Where did you go yesterday?
+书 | "Book". | 我喜欢看书。 | I like reading. | 这是谁的书？ | Whose book is this?
+五 | "Five". | 我五点下班。 | I finish work at five. | 我要五个。 | I'd like five.
+先生 | "Mr / sir", and "husband". | 王先生，你好！ | Hello, Mr Wang! | 我先生在家。 | My husband is at home.
+医院 | "Hospital". | 我要去医院。 | I need to go to the hospital. | 医院在哪儿？ | Where is the hospital?
+些 | "Some / a few". 这些 = these, 那些 = those. | 这些是你的吗？ | Are these yours? | 我买了一些水果。 | I bought some fruit.
+狗 | "Dog". | 我家有一只狗。 | We have a dog at home. | 你喜欢狗吗？ | Do you like dogs?
+饭 | "Meal / cooked rice". 吃饭 = have a meal. | 我们一起吃饭吧。 | Let's eat together. | 你做饭吗？ | Do you cook?
+学生 | "Student". | 我是学生。 | I'm a student. | 他是我的学生。 | He's my student.
+二 | "Two" in counting and numbers. Use 两 before a measure word. | 我住在二楼。 | I live on the second floor. | 今天是十二号。 | Today is the 12th.
+儿子 | "Son". | 我儿子五岁。 | My son is five. | 你有儿子吗？ | Do you have a son?
+今年 | "This year". | 我今年二十五岁。 | I'm twenty-five this year. | 今年你去哪儿旅游？ | Where are you travelling this year?
+中国 | "China". 中国人 = Chinese person. | 我想去中国。 | I want to go to China. | 你是中国人吗？ | Are you Chinese?
+电视 | "Television". | 我在看电视。 | I'm watching TV. | 请把电视开了。 | Please turn the TV on.
+下午 | "Afternoon". | 下午三点见。 | See you at three in the afternoon. | 我下午没有时间。 | I'm not free this afternoon.
+学习 | "To study / learn". Also a noun: "studies". | 我在学习汉语。 | I'm learning Chinese. | 你学习怎么样？ | How are your studies going?
+老师 | "Teacher". Also used as a title: 王老师. | 老师好！ | Hello, teacher! | 她是汉语老师。 | She's a Chinese teacher.
+六 | "Six". | 我早上六点起床。 | I get up at six in the morning. | 我们有六个人。 | There are six of us.
+医生 | "Doctor". | 我要看医生。 | I need to see a doctor. | 我哥哥是医生。 | My older brother is a doctor.
+名字 | "Name". | 你叫什么名字？ | What's your name? | 我忘了他的名字。 | I've forgotten his name.
+十 | "Ten". 十一 = 11, 二十 = 20. | 我们十点见。 | Let's meet at ten. | 这个十块钱。 | This one's ten yuan.
+看见 | "To see" (actually notice something). | 你看见我的手机了吗？ | Have you seen my phone? | 我没看见他。 | I didn't see him.
+女儿 | "Daughter". | 我女儿很聪明。 | My daughter is very clever. | 你女儿几岁了？ | How old is your daughter?
+说话 | "To talk / speak". Doesn't take an object. | 请小声说话。 | Please speak quietly. | 他不想说话。 | He doesn't want to talk.
+爸爸 | "Dad". | 我爸爸是医生。 | My dad is a doctor. | 爸爸在家吗？ | Is Dad home?
+字 | "Character / word" (written). | 这个字怎么读？ | How do you read this character? | 你的字很漂亮。 | Your handwriting is beautiful.
+漂亮 | "Pretty / beautiful", for people and things. | 你今天很漂亮。 | You look beautiful today. | 这个地方真漂亮。 | This place is really beautiful.
+高兴 | "Happy / glad". | 认识你很高兴。 | Nice to meet you. | 你今天怎么不高兴？ | Why are you unhappy today?
+热 | "Hot" (weather, food, drink). | 今天太热了。 | It's too hot today. | 我要一杯热水。 | I'd like a glass of hot water.
+睡觉 | "To sleep / go to bed". | 我要睡觉了。 | I'm going to bed. | 你几点睡觉？ | What time do you go to bed?
+电脑 | "Computer". | 我用电脑工作。 | I work on a computer. | 我的电脑坏了。 | My computer is broken.
+读 | "To read (aloud)", and "to study" at a school. | 这个字怎么读？ | How do you read this character? | 请读一下。 | Please read it out.
+冷 | "Cold". | 今天很冷。 | It's cold today. | 你冷吗？ | Are you cold?
+飞机 | "Plane". 坐飞机 = fly. | 我坐飞机去北京。 | I'm flying to Beijing. | 飞机几点到？ | What time does the plane land?
+猫 | "Cat". | 我家有两只猫。 | We have two cats at home. | 你的猫真可爱。 | Your cat is really cute.
+打电话 | "To make a phone call". 给 + person + 打电话 = call someone. | 我给你打电话。 | I'll call you. | 他在打电话。 | He's on the phone.
+后面 | "Behind / at the back". | 商店在银行后面。 | The shop is behind the bank. | 他坐在我后面。 | He's sitting behind me.
+喂 | "Hello?" when answering the phone. | 喂，你好！ | Hello? | 喂，你在哪儿？ | Hello, where are you?
+八 | "Eight". | 我八点上班。 | I start work at eight. | 八块钱。 | Eight yuan.
+怎么样 | "How is it?" Asks for an opinion, or suggests: "how about …?" | 今天天气怎么样？ | How's the weather today? | 我们明天去，怎么样？ | How about we go tomorrow?
+七 | "Seven". | 我七点起床。 | I get up at seven. | 一个星期有七天。 | A week has seven days.
+菜 | "Dish / food", and "vegetables". 点菜 = order food. | 这个菜很好吃。 | This dish is delicious. | 我们点菜吧。 | Let's order.
+衣服 | "Clothes". 一件衣服 = a piece of clothing. | 我想买衣服。 | I want to buy some clothes. | 这件衣服多少钱？ | How much is this piece of clothing?
+小姐 | "Miss". Also used for waitresses, though 服务员 is safer. | 王小姐，你好！ | Hello, Miss Wang! | 这位小姐是谁？ | Who is this young lady?
+对不起 | "Sorry". Reply: 没关系. | 对不起，我来晚了。 | Sorry I'm late. | 对不起，我不知道。 | Sorry, I don't know.
+天气 | "Weather". | 今天天气很好。 | The weather is nice today. | 明天天气怎么样？ | What's the weather like tomorrow?
+前面 | "In front / ahead". | 前面有一个商店。 | There's a shop up ahead. | 请在前面停车。 | Please stop up ahead.
+同学 | "Classmate". | 他是我的大学同学。 | He's my university classmate. | 同学们好！ | Hello, everyone! (to a class)
+茶 | "Tea". | 你想喝茶吗？ | Would you like some tea? | 中国茶很好喝。 | Chinese tea is lovely.
+星期 | "Week". 星期一 = Monday … 星期天 = Sunday. | 今天星期几？ | What day is it today? | 我下个星期去北京。 | I'm going to Beijing next week.
+九 | "Nine". | 我九点上班。 | I start work at nine. | 九块钱。 | Nine yuan.
+上午 | "Morning" (until about noon). | 我上午在家。 | I'm home in the morning. | 明天上午见。 | See you tomorrow morning.
+再见 | "Goodbye". | 再见！ | Goodbye! | 明天再见！ | See you tomorrow!
+苹果 | "Apple". | 我每天吃一个苹果。 | I eat an apple every day. | 苹果多少钱一斤？ | How much are apples per jin?
+中午 | "Noon / lunchtime". 中午饭 = lunch. | 我们中午一起吃饭吧。 | Let's have lunch together. | 中午你回家吗？ | Do you go home at lunchtime?
+出租车 | "Taxi". 坐出租车 = take a taxi. | 我们坐出租车去吧。 | Let's take a taxi. | 这儿有出租车吗？ | Are there taxis here?
+水果 | "Fruit". | 我喜欢吃水果。 | I like eating fruit. | 你买水果了吗？ | Did you buy fruit?
+商店 | "Shop / store". | 商店几点开门？ | What time does the shop open? | 我去商店买东西。 | I'm going to the shop.
+没关系 | "It's OK / no problem". The reply to 对不起. | 没关系！ | That's OK! | 没关系，我等你。 | No problem, I'll wait for you.
+零 | "Zero". Also fills gaps: 一百零五 = 105. | 外面零度。 | It's zero degrees outside. | 我的电话是一三零…… | My number is one three zero…
+桌子 | "Table / desk". | 书在桌子上。 | The book is on the table. | 我们要一张四个人的桌子。 | We'd like a table for four.
+椅子 | "Chair". | 这儿有椅子吗？ | Is there a chair here? | 请坐这把椅子。 | Please sit on this chair.
+北京 | "Beijing". | 我想去北京。 | I want to go to Beijing. | 你在北京住了多久？ | How long have you lived in Beijing?
+下雨 | "To rain". | 外面下雨了。 | It's raining outside. | 明天会下雨吗？ | Will it rain tomorrow?
+杯子 | "Cup / glass" (the object). 杯 alone counts drinks. | 我的杯子在哪儿？ | Where's my cup? | 这个杯子很漂亮。 | This cup is pretty.
+火车站 | "Train station". | 火车站怎么走？ | How do I get to the train station? | 我在火车站等你。 | I'll wait for you at the station.
+米饭 | "Cooked rice". | 我要一碗米饭。 | I'd like a bowl of rice. | 你吃米饭还是面条？ | Will you have rice or noodles?
+汉语 | "Chinese (language)". 说汉语 = speak Chinese. | 我在学习汉语。 | I'm learning Chinese. | 这个用汉语怎么说？ | How do you say this in Chinese?
+饭馆 | "Restaurant". | 这家饭馆很好吃。 | This restaurant is very good. | 我们去饭馆吃饭吧。 | Let's eat at a restaurant.
+不客气 | "You're welcome". The reply to 谢谢. | 不客气，欢迎再来！ | You're welcome, come again! | 不客气，这是我应该做的。 | You're welcome, it was nothing.
+就 | "Then / right away", and "only / just". Adds "already / that soon". | 我马上就来。 | I'll be right there. | 我就要这个。 | I'll just have this one.
+要 | "To want", "need to", and "going to" (soon). | 我要一杯咖啡。 | I'd like a coffee. | 我要走了。 | I have to go now.
+也 | "Also / too". Goes before the verb. | 我也是学生。 | I'm a student too. | 我也想去。 | I want to go too.
+到 | "To arrive", "until", and after a verb: "managed to". | 我到了。 | I've arrived. | 我们几点到？ | What time will we arrive?
+还 | "Still", "also", and "or" in questions (还是). | 我还没吃饭。 | I still haven't eaten. | 你还要什么？ | What else would you like?
+着 | After a verb: an ongoing state ("-ing", "with … on"). | 门开着。 | The door is open. | 他笑着说："好！" | He said with a smile, "OK!"
+给 | "To give", and "for / to" someone before a verb. | 给你。 | Here you go. | 我给你打电话。 | I'll give you a call.
+让 | "To let / make" someone do something. | 让我看看。 | Let me have a look. | 他让我等一下。 | He asked me to wait a moment.
+吧 | End particle: "let's …", or "…, right?". | 我们走吧。 | Let's go. | 你是王老师吧？ | You must be Teacher Wang?
+得 | After a verb, links it to how well it's done: 说得很好. | 你说得很好。 | You speak very well. | 他跑得很快。 | He runs fast.
+可以 | "Can / may" (allowed), and "not bad". | 我可以坐这儿吗？ | May I sit here? | 可以用信用卡吗？ | Can I use a credit card?
+为 | "For (the sake of)". 为什么 = why. | 你为什么不来？ | Why aren't you coming? | 我为你高兴。 | I'm happy for you.
+从 | "From" a place or time. Often paired with 到. | 你从哪儿来？ | Where are you from? | 我从九点工作到五点。 | I work from nine to five.
+真 | "Really / truly", and "real". | 你真好！ | You're so kind! | 真的吗？ | Really?
+两 | "Two" before a measure word: 两个人. | 我要两杯咖啡。 | Two coffees, please. | 我等了两个小时。 | I waited for two hours.
+出 | "To go out / come out". 出去 = go out. | 我们出去吃饭吧。 | Let's go out to eat. | 他刚出门。 | He just went out.
+已经 | "Already". Often with 了 at the end. | 我已经吃了。 | I've already eaten. | 他已经走了。 | He's already left.
+最 | "Most / -est". | 你最喜欢什么？ | What do you like most? | 这是最好的饭馆。 | This is the best restaurant.
+因为 | "Because". Often paired with 所以. | 因为下雨，我没去。 | Because it rained, I didn't go. | 我很累，因为工作很忙。 | I'm tired because work is busy.
+再 | "Again" (in the future), and "then / more". | 请再说一次。 | Please say it again. | 我们明天再说吧。 | Let's talk about it tomorrow.
+次 | "Time / occurrence". 一次 = once, 下次 = next time. | 我去过两次。 | I've been twice. | 下次见！ | See you next time!
+知道 | "To know" a fact. | 我不知道。 | I don't know. | 你知道他在哪儿吗？ | Do you know where he is?
+问题 | "Question" and "problem". | 我有一个问题。 | I have a question. | 没问题！ | No problem!
+走 | "To walk", "to leave", and "to go (a way)". | 我们走吧。 | Let's go. | 火车站怎么走？ | How do I get to the station?
+它 | "It" (animals and things). | 我的猫很小，它一岁了。 | My cat is small; it's one year old. | 它在哪儿？ | Where is it?
+但是 | "But". | 汉语很难，但是很有意思。 | Chinese is hard but interesting. | 我想去，但是没有时间。 | I want to go, but I don't have time.
+可能 | "Maybe / possibly", and "possible". | 他可能不来了。 | He might not come. | 明天可能会下雨。 | It might rain tomorrow.
+时间 | "Time". 有时间 = be free. | 你有时间吗？ | Do you have time? | 时间过得很快。 | Time flies.
+开始 | "To start / begin", also "the beginning". | 电影几点开始？ | What time does the film start? | 我们开始吧。 | Let's begin.
+新 | "New". | 这是我的新手机。 | This is my new phone. | 新年快乐！ | Happy New Year!
+找 | "To look for", and "to give change". | 你在找什么？ | What are you looking for? | 我找你十块。 | Here's ten yuan change.
+快 | "Fast / quick", and "soon / almost". | 快点儿！ | Hurry up! | 我快到了。 | I'm almost there.
+比 | "Than", for comparisons: A 比 B + adjective. | 他比我高。 | He's taller than me. | 今天比昨天冷。 | Today is colder than yesterday.
+所以 | "So / therefore". | 我很累，所以想休息。 | I'm tired, so I want to rest. | 下雨了，所以我们不去了。 | It's raining, so we're not going.
+觉得 | "To think / feel" (an opinion). | 我觉得很好。 | I think it's good. | 你觉得怎么样？ | What do you think?
+向 | "Towards / to" a direction or person. | 一直向前走。 | Go straight ahead. | 我向你学习。 | I'll learn from you.
+一起 | "Together". | 我们一起去吧。 | Let's go together. | 你想一起吃饭吗？ | Do you want to eat together?
+希望 | "To hope", also "hope" as a noun. | 我希望你快乐。 | I hope you're happy. | 希望明天不下雨。 | I hope it doesn't rain tomorrow.
+大家 | "Everyone". | 大家好！ | Hello, everyone! | 大家都来了吗？ | Is everyone here?
+非常 | "Very / extremely", stronger than 很. | 非常感谢！ | Thank you very much! | 这儿非常漂亮。 | It's really beautiful here.
+孩子 | "Child / children". | 你有孩子吗？ | Do you have children? | 孩子们在外面玩。 | The kids are playing outside.
+别 | "Don't …!" (a command), and "other". | 别担心。 | Don't worry. | 别说了！ | Stop talking!
+公司 | "Company / office". | 我在一家公司工作。 | I work at a company. | 你们公司在哪儿？ | Where is your company?
+第一 | "First". 第 + number = ordinal. | 这是我第一次来中国。 | This is my first time in China. | 他是第一个到的。 | He was the first to arrive.
+问 | "To ask". | 我可以问你一个问题吗？ | Can I ask you a question? | 你去问老师吧。 | Go and ask the teacher.
+长 | "Long" (length, time). | 这条路很长。 | This road is long. | 你头发很长。 | Your hair is long.
+告诉 | "To tell" someone something. | 请告诉我。 | Please tell me. | 我告诉你一件事。 | Let me tell you something.
+事情 | "Matter / thing / business". | 我有一件事情要告诉你。 | I have something to tell you. | 这件事情很重要。 | This matter is important.
+号 | "Number / date" (the 5th = 五号), and "size". | 今天几号？ | What's the date today? | 你住几号房间？ | What room number are you in?
+高 | "Tall / high". | 他很高。 | He's tall. | 你多高？ | How tall are you?
+件 | Measure word for clothes, matters and items. | 这件衣服很漂亮。 | This piece of clothing is pretty. | 我有一件事要说。 | I have something to say.
+一下 | After a verb: "briefly / give it a go". Softens a request. | 等一下。 | Wait a moment. | 我看一下。 | Let me take a look.
+张 | Measure word for flat things: tickets, tables, photos. | 我要两张票。 | I'd like two tickets. | 这张照片很好看。 | This photo looks great.
+准备 | "To prepare / get ready", and "to plan to". | 你准备好了吗？ | Are you ready? | 我准备明天去。 | I'm planning to go tomorrow.
+进 | "To enter / come in". | 请进！ | Come in! | 我们进去吧。 | Let's go in.
+每 | "Every / each". 每天 = every day. | 我每天学习汉语。 | I study Chinese every day. | 每个人都很好。 | Everyone is very nice.
+您 | Polite "you", for older people, customers and strangers. | 您好！ | Hello! (polite) | 您贵姓？ | What's your surname? (polite)
+送 | "To give (a gift)", "to deliver", and "to see someone off". | 我送你一本书。 | I'll give you a book. | 我送你回家。 | I'll take you home.
+笑 | "To laugh / smile". | 你笑什么？ | What are you laughing at? | 她笑得很漂亮。 | She has a lovely smile.
+女人 | "Woman". | 那个女人是谁？ | Who is that woman? | 她是一个很好的女人。 | She's a good woman.
+小时 | "Hour". | 我工作了八个小时。 | I worked for eight hours. | 坐飞机要两个小时。 | It's two hours by plane.
+完 | After a verb: "finished". | 你吃完了吗？ | Have you finished eating? | 我看完这本书了。 | I've finished reading this book.
+路 | "Road / way". Also bus routes: 一路车 = bus no. 1. | 这条路很长。 | This road is long. | 我坐三路车。 | I take the number 3 bus.
+男人 | "Man". | 那个男人是我爸爸。 | That man is my dad. | 他是一个好男人。 | He's a good man.
+玩 | "To play / have fun". 好玩 = fun. | 孩子们在外面玩。 | The children are playing outside. | 周末去哪儿玩？ | Where are you going for fun at the weekend?
+正在 | "In the middle of doing". | 我正在吃饭。 | I'm eating right now. | 他正在开会。 | He's in a meeting.
+门 | "Door / gate". | 请关门。 | Please close the door. | 我在门口等你。 | I'll wait for you at the door.
+穿 | "To wear / put on" clothes and shoes. | 今天穿什么？ | What should I wear today? | 外面冷，多穿点儿。 | It's cold out, wear more layers.
+外 | "Outside / foreign". 外国人 = foreigner. | 我是外国人。 | I'm a foreigner. | 门外有人。 | There's someone outside the door.
+帮助 | "To help", also "help" as a noun. | 你能帮助我吗？ | Can you help me? | 谢谢你的帮助。 | Thanks for your help.
+晚上 | "Evening / tonight". | 晚上见！ | See you tonight! | 你晚上做什么？ | What are you doing this evening?
+错 | "Wrong / mistake". 不错 = not bad, pretty good. | 对不起，我错了。 | Sorry, I was wrong. | 这个饭馆不错。 | This restaurant is pretty good.
+卖 | "To sell". Different tone from 买 (buy). | 这儿卖水吗？ | Do you sell water here? | 票卖完了。 | The tickets are sold out.
+晚 | "Late". | 对不起，我来晚了。 | Sorry I'm late. | 太晚了，我们回家吧。 | It's too late, let's go home.
+远 | "Far". | 机场远吗？ | Is the airport far? | 我家离这儿不远。 | My home isn't far from here.
+快乐 | "Happy" (in wishes and greetings). | 生日快乐！ | Happy birthday! | 祝你新年快乐！ | Happy New Year to you!
+懂 | "To understand". 听懂 = understand what you hear. | 你懂了吗？ | Do you understand? | 我听不懂。 | I don't understand.
+药 | "Medicine". 吃药 = take medicine. | 你吃药了吗？ | Have you taken your medicine? | 这个药一天吃三次。 | Take this medicine three times a day.
+黑 | "Black", and "dark". | 我喜欢黑色。 | I like black. | 天黑了。 | It's dark now.
+身体 | "Body / health". | 你身体好吗？ | How's your health? | 身体最重要。 | Health is the most important thing.
+元 | "Yuan" (written). In speech people say 块. | 一共五十元。 | That's fifty yuan altogether. | 一张票一百元。 | A ticket is 100 yuan.
+介绍 | "To introduce", and "introduction". | 我来介绍一下。 | Let me introduce… | 你能介绍一下你自己吗？ | Could you introduce yourself?
+红 | "Red". Also "popular". | 我喜欢红色。 | I like red. | 她很红。 | She's very popular.
+欢迎 | "Welcome". | 欢迎你来我家！ | Welcome to my home! | 欢迎光临！ | Welcome! (in shops)
+眼睛 | "Eye(s)". | 她的眼睛很漂亮。 | Her eyes are beautiful. | 我眼睛不舒服。 | My eyes feel uncomfortable.
+近 | "Near / close". | 我家很近。 | My home is close. | 这儿离地铁站近吗？ | Is it close to the subway station?
+手机 | "Mobile phone". | 我的手机没电了。 | My phone is out of battery. | 你的手机号是多少？ | What's your phone number?
+忙 | "Busy". | 你忙吗？ | Are you busy? | 我最近很忙。 | I've been busy lately.
+杯 | "Cup / glass" of a drink (measure word). | 一杯咖啡，谢谢。 | A coffee, thanks. | 我喝了两杯水。 | I drank two glasses of water.
+离 | "From / away from" (distance). A 离 B 远/近. | 机场离这儿远吗？ | Is the airport far from here? | 我家离公司很近。 | My home is close to my office.
+白 | "White". | 我要白色的。 | I want the white one. | 他穿着白衣服。 | He's wearing white clothes.
+去年 | "Last year". | 我去年来的中国。 | I came to China last year. | 去年你去哪儿了？ | Where did you go last year?
+票 | "Ticket". | 我买了两张票。 | I bought two tickets. | 票多少钱？ | How much is a ticket?
+意思 | "Meaning". 有意思 = interesting. | 这个字是什么意思？ | What does this character mean? | 这个电影很有意思。 | This film is interesting.
+早上 | "Early morning". 早上好 = good morning. | 早上好！ | Good morning! | 我早上喝咖啡。 | I drink coffee in the morning.
+回答 | "To answer / reply". | 请回答我的问题。 | Please answer my question. | 他没有回答。 | He didn't answer.
+运动 | "Exercise / sport", and "to exercise". | 你喜欢什么运动？ | What sport do you like? | 我每天运动一个小时。 | I exercise for an hour every day.
+妻子 | "Wife". | 这是我妻子。 | This is my wife. | 你妻子做什么工作？ | What does your wife do?
+鱼 | "Fish". | 我喜欢吃鱼。 | I like eating fish. | 这条鱼很大。 | This fish is big.
+累 | "Tired". | 我今天很累。 | I'm very tired today. | 你累了吗？ | Are you tired?
+休息 | "To rest / take a break". | 我们休息一下吧。 | Let's take a break. | 你好好休息。 | Get some good rest.
+洗 | "To wash". 洗手间 = toilet. | 我去洗手。 | I'm going to wash my hands. | 我要洗衣服。 | I need to do the laundry.
+船 | "Boat / ship". | 我们坐船去。 | We'll go by boat. | 这条船很大。 | This ship is big.
+房间 | "Room". | 你的房间很大。 | Your room is big. | 我要一个房间。 | I'd like a room.
+丈夫 | "Husband". | 这是我丈夫。 | This is my husband. | 她丈夫是医生。 | Her husband is a doctor.
+上班 | "To go to work / be at work". | 我九点上班。 | I start work at nine. | 你明天上班吗？ | Are you working tomorrow?
+生日 | "Birthday". | 生日快乐！ | Happy birthday! | 你的生日是几月几号？ | When is your birthday?
+姐姐 | "Older sister". | 我有一个姐姐。 | I have an older sister. | 我姐姐住在北京。 | My older sister lives in Beijing.
+课 | "Class / lesson". 上课 = have a class. | 我们几点上课？ | What time is class? | 今天没有课。 | There's no class today.
+哥哥 | "Older brother". | 我哥哥比我大三岁。 | My brother is three years older than me. | 你有哥哥吗？ | Do you have an older brother?
+咖啡 | "Coffee". | 我要一杯咖啡。 | I'd like a coffee. | 你喝咖啡吗？ | Do you drink coffee?
+考试 | "Exam", and "to take an exam". | 明天有考试。 | There's an exam tomorrow. | 你考试考得怎么样？ | How did your exam go?
+千 | "Thousand". | 这个三千块。 | This is three thousand yuan. | 一千个人 | a thousand people
+慢 | "Slow". 慢慢来 = take your time. | 请说慢一点儿。 | Please speak a bit more slowly. | 慢慢来，不着急。 | Take your time, no rush.
+旁边 | "Beside / next to". | 银行在超市旁边。 | The bank is next to the supermarket. | 坐我旁边吧。 | Sit next to me.
+颜色 | "Colour". | 你喜欢什么颜色？ | What colour do you like? | 这个颜色很好看。 | This colour looks nice.
+雪 | "Snow". 下雪 = to snow. | 外面下雪了。 | It's snowing outside. | 北京冬天有雪。 | Beijing has snow in winter.
+妹妹 | "Younger sister". | 我有一个妹妹。 | I have a younger sister. | 你妹妹几岁？ | How old is your younger sister?
+报纸 | "Newspaper". | 爸爸在看报纸。 | Dad is reading the newspaper. | 今天的报纸在哪儿？ | Where's today's paper?
+贵 | "Expensive". 您贵姓 = your surname? (polite). | 太贵了！ | That's too expensive! | 这个贵不贵？ | Is this expensive?
+机场 | "Airport". | 我去机场接你。 | I'll pick you up at the airport. | 机场怎么走？ | How do I get to the airport?
+踢 | "To kick". 踢足球 = play football. | 我喜欢踢足球。 | I like playing football. | 别踢我！ | Don't kick me!
+弟弟 | "Younger brother". | 我弟弟是学生。 | My younger brother is a student. | 你有弟弟吗？ | Do you have a younger brother?
+百 | "Hundred". | 一百块 | one hundred yuan | 这个两百块。 | This is two hundred yuan.
+好吃 | "Delicious / tasty". | 这个菜很好吃。 | This dish is delicious. | 好吃吗？ | Is it good?
+旅游 | "To travel / go sightseeing", and "tourism". | 我喜欢旅游。 | I like travelling. | 你去哪儿旅游？ | Where are you travelling to?
+起床 | "To get up" (out of bed). | 你几点起床？ | What time do you get up? | 快起床！ | Get up!
+题 | "Question / problem" (in a test or exercise). | 这道题很难。 | This question is hard. | 我不会做这个题。 | I can't do this problem.
+便宜 | "Cheap". | 这个很便宜。 | This is cheap. | 能便宜一点儿吗？ | Can you make it a bit cheaper?
+唱歌 | "To sing". | 你喜欢唱歌吗？ | Do you like singing? | 我们去唱歌吧。 | Let's go and sing (karaoke).
+右边 | "Right side / on the right". | 银行在右边。 | The bank is on the right. | 往右边走。 | Go to the right.
+牛奶 | "Milk". | 我每天喝牛奶。 | I drink milk every day. | 咖啡里加牛奶吗？ | Milk in your coffee?
+自行车 | "Bicycle". 骑自行车 = ride a bike. | 我骑自行车上班。 | I cycle to work. | 我的自行车坏了。 | My bike is broken.
+鸡蛋 | "Egg (chicken)". | 我早上吃鸡蛋。 | I eat eggs in the morning. | 一个鸡蛋多少钱？ | How much is one egg?
+姓 | "Surname", and "to be surnamed". | 我姓王。 | My surname is Wang. | 您贵姓？ | What's your surname? (polite)
+游泳 | "To swim / swimming". | 你会游泳吗？ | Can you swim? | 我们去游泳吧。 | Let's go swimming.
+跳舞 | "To dance". | 你喜欢跳舞吗？ | Do you like dancing? | 她跳舞跳得很好。 | She dances very well.
+阴 | "Cloudy / overcast". 阴天 = a cloudy day. | 今天是阴天。 | It's cloudy today. | 天阴了，要下雨了。 | It's clouding over; it's going to rain.
+生病 | "To get sick / be ill". | 我生病了。 | I'm sick. | 他生病了，没来上班。 | He's ill and didn't come to work.
+左边 | "Left side / on the left". | 洗手间在左边。 | The toilet is on the left. | 坐在我左边的是我朋友。 | The person on my left is my friend.
+公斤 | "Kilogram". | 我买了两公斤苹果。 | I bought two kilos of apples. | 你多少公斤？ | How many kilos do you weigh?
+教室 | "Classroom". | 我们在教室上课。 | We have class in the classroom. | 教室里没有人。 | There's no one in the classroom.
+服务员 | "Waiter / staff". Call out to them in restaurants. | 服务员，买单！ | Waiter, the bill please! | 服务员，我要一杯水。 | Waiter, a glass of water please.
+手表 | "Watch" (wristwatch). | 这块手表很贵。 | This watch is expensive. | 我的手表停了。 | My watch has stopped.
+跑步 | "To run / jog". | 我每天早上跑步。 | I run every morning. | 我们一起去跑步吧。 | Let's go for a run together.
+西瓜 | "Watermelon". | 夏天我喜欢吃西瓜。 | I like eating watermelon in summer. | 这个西瓜很甜。 | This watermelon is sweet.
+晴 | "Sunny / clear". 晴天 = a sunny day. | 今天是晴天。 | It's sunny today. | 明天会晴吗？ | Will it be sunny tomorrow?
+羊肉 | "Lamb / mutton". | 我喜欢吃羊肉。 | I like eating lamb. | 这个羊肉很好吃。 | This lamb is delicious.
+公共汽车 | "Bus". 坐公共汽车 = take the bus. | 我坐公共汽车上班。 | I take the bus to work. | 公共汽车站在哪儿？ | Where's the bus stop?
+打篮球 | "To play basketball". | 我们去打篮球吧。 | Let's go and play basketball. | 你会打篮球吗？ | Can you play basketball?
+啊 | End particle: softens, shows surprise or agreement. "Ah / oh". | 好啊！ | Sure! | 你真好啊！ | You're so kind!

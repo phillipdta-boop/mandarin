@@ -179,6 +179,20 @@ function endSession() {
 function cur() { return ses.q[ses.pos]; }
 function insertLater(item, gap) { ses.q.splice(Math.min(ses.q.length, ses.pos + 1 + gap), 0, item); ses.total++; }
 
+// ---------- Usage notes and example sentences (examples.js) ----------
+const EX = typeof EXAMPLES === 'undefined' ? {} : EXAMPLES;
+function markWord(zh, h) {
+  const i = zh.indexOf(h);
+  return i < 0 ? esc(zh) : esc(zh.slice(0, i)) + '<b>' + esc(h) + '</b>' + esc(zh.slice(i + h.length));
+}
+function usageHTML(h) {
+  const e = EX[h]; if (!e) return '';
+  return `<div class="use"><p class="unote">${esc(e[0])}</p>${e[1].map((x, i) =>
+    `<button class="ex" data-ex="${i}" aria-label="Play example sentence"><span class="exz">${markWord(x[0], h)}</span>` +
+    `<span class="exp">${esc(x[1])}</span><span class="exe">${esc(x[2])}</span><span class="exs">${SPK}</span></button>`).join('')}</div>`;
+}
+function playExample(h, i) { const x = EX[h] && EX[h][1][i]; if (x) playClip(sentAudio(x[0]), x[0]); }
+
 function drawCard() {
   if (ses.pos >= ses.q.length) return drawDone();
   const it = cur(), w = BYH[it.h];
@@ -190,7 +204,7 @@ function drawCard() {
   if (it.kind === 'intro') {
     body = `<div class="flash${toneCls}${enter}"><span class="tag new">New word</span><span class="lvlbadge">HSK ${w.l}</span>
       <div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.s)}</div>
-      <button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button></div>`;
+      <button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>${usageHTML(w.h)}</div>`;
     foot = `<button class="btn" data-act="learnit">Got it — start learning</button>
       <button class="linkbtn" data-act="knowit">I already know this word</button>`;
     if (S.settings.autoplay) speak(w.h);
@@ -205,7 +219,7 @@ function drawCard() {
       ? (dir === 'zh'
           ? `<div class="rv"><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.s)}</div>`
           : `<div class="rv"><div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div>`)
-        + `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button></div>`
+        + `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>${usageHTML(w.h)}</div>`
       : (dir === 'zh' ? `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>` : `<p class="muted small">Say it in Mandarin, then tap to check</p>`);
     body = `<div class="flash${toneCls}${enter}" data-act="reveal"><span class="tag">${label}</span><span class="lvlbadge">HSK ${w.l}</span>${front}${back}</div>`;
     if (!ses.revealed) foot = `<button class="btn" data-act="reveal">Show answer</button>`;
@@ -266,6 +280,8 @@ function drawDone() {
 
 $('#session').addEventListener('click', e => {
   if (ses && ses.type === 'sent') return sentClick(e);
+  const exb = e.target.closest('[data-ex]');
+  if (exb) { e.stopPropagation(); return playExample(cur().h, +exb.dataset.ex); }
   const a = e.target.closest('[data-act],[data-grade]'); if (!a) return;
   const act = a.dataset.act;
   if (a.dataset.grade) return grade(a.dataset.grade);
@@ -535,7 +551,7 @@ function openWord(h) {
   const sh = $('#sheet');
   sh.innerHTML = `<div class="panel${S.settings.tones ? '' : ' notone'}"><div class="grab"></div>
     <div class="hz${[...w.h].length > 2 ? ' long' : ''}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.m)}</div>
-    <button class="speak" data-act="speak">${SPK}</button>
+    <button class="speak" data-act="speak">${SPK}</button>${usageHTML(h)}
     <p class="muted small">HSK ${w.l} ${w.l === 5 ? '(Advanced)' : '(Core)'} · ${info}</p>
     ${st !== 'learned' ? `<button class="btn" data-act="learn">Mark as learned</button>` : `<button class="btn ghost" data-act="unlearn">Not sure any more — back to learning</button>`}
     ${st === 'new' ? `<button class="btn ghost" data-act="study">Add to today's reviews</button>` : ''}
@@ -543,6 +559,7 @@ function openWord(h) {
   sh.classList.remove('closing'); sh.hidden = false; replay(sh, 'opening');
   sh.onclick = e => {
     if (e.target === sh) return closeSheet();
+    const exb = e.target.closest('[data-ex]'); if (exb) return playExample(h, +exb.dataset.ex);
     const a = e.target.closest('[data-act]'); if (!a) return;
     const act = a.dataset.act;
     if (act === 'speak') return speak(h);

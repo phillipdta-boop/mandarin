@@ -1,0 +1,288 @@
+印象 | "Impression". | 我对他的印象很好。 | I have a good impression of him. | 你对北京有什么印象？ | What's your impression of Beijing?
+号码 | "Number" (phone, room, ID). | 你的电话号码是多少？ | What's your phone number? | 请记下这个号码。 | Please note this number down.
+出生 | "To be born". | 你在哪儿出生的？ | Where were you born? | 我是一九九零年出生的。 | I was born in 1990.
+桥 | "Bridge". | 过了桥就到了。 | It's just over the bridge. | 这座桥很长。 | This bridge is long.
+基础 | "Foundation / basics". | 我的汉语基础不好。 | My Chinese foundations are weak. | 先学好基础。 | Learn the basics well first.
+适应 | "To adapt / get used to". | 你适应这儿的生活了吗？ | Have you adjusted to life here? | 我还不太适应。 | I'm still not used to it.
+赚 | "To earn / make money". | 他赚了很多钱。 | He's made a lot of money. | 你一个月赚多少？ | How much do you earn a month?
+猜 | "To guess". | 你猜猜我是谁。 | Guess who I am. | 我猜他不会来。 | I guess he won't come.
+到处 | "Everywhere". | 到处都是人。 | There are people everywhere. | 我到处找你。 | I looked everywhere for you.
+食品 | "Food (products)". | 这家商店卖食品。 | This shop sells food. | 这种食品很健康。 | This kind of food is healthy.
+大约 | "About / approximately". | 大约要一个小时。 | It takes about an hour. | 大约有一百个人。 | There are about a hundred people.
+提前 | "In advance / ahead of time". | 请提前告诉我。 | Please tell me in advance. | 我们提前到了。 | We arrived early.
+暂时 | "Temporarily / for now". | 我暂时住在朋友家。 | I'm staying at a friend's place for now. | 暂时没问题。 | No problems for now.
+积极 | "Active / positive / enthusiastic". | 他学习很积极。 | He's very keen on his studies. | 要积极一点儿。 | Be a bit more positive.
+高级 | "Advanced / high-end". | 这是一个高级饭店。 | This is an upmarket restaurant. | 我在学高级汉语。 | I'm studying advanced Chinese.
+汤 | "Soup". | 我要一碗汤。 | I'd like a bowl of soup. | 这个汤很好喝。 | This soup is delicious.
+响 | "To ring / make a sound", and "loud". | 电话响了。 | The phone is ringing. | 声音太响了。 | It's too loud.
+收入 | "Income". | 他的收入很高。 | He has a high income. | 你的收入怎么样？ | How's your income?
+恐怕 | "I'm afraid (that) / probably". | 恐怕不行。 | I'm afraid not. | 恐怕要下雨了。 | I'm afraid it's going to rain.
+仔细 | "Careful / thorough". | 请仔细看。 | Please look carefully. | 他做事很仔细。 | He's very careful in his work.
+严格 | "Strict". | 我们老师很严格。 | Our teacher is strict. | 公司规定很严格。 | The company rules are strict.
+及时 | "Timely / in time". | 谢谢你及时帮助我。 | Thanks for helping me just in time. | 请及时回复。 | Please reply promptly.
+知识 | "Knowledge". | 他很有知识。 | He's very knowledgeable. | 读书可以学到很多知识。 | You can learn a lot by reading.
+专门 | "Specially / specifically". | 我是专门来看你的。 | I came especially to see you. | 这是专门为孩子做的。 | This was made specially for children.
+工具 | "Tool". | 你有工具吗？ | Do you have any tools? | 语言是交流的工具。 | Language is a tool for communication.
+脱 | "To take off" (clothes, shoes). | 请脱鞋。 | Please take your shoes off. | 太热了，我把外套脱了。 | It's too hot, I took my coat off.
+苦 | "Bitter", and "hard / tough" (life). | 这个药很苦。 | This medicine is bitter. | 他的生活很苦。 | His life is hard.
+租 | "To rent". | 我想租一个房子。 | I want to rent a flat. | 你的房子是租的吗？ | Is your place rented?
+尤其 | "Especially". | 我喜欢水果，尤其是苹果。 | I like fruit, especially apples. | 今天尤其冷。 | It's especially cold today.
+页 | "Page". | 请看第十页。 | Please turn to page ten. | 这本书有三百页。 | This book has three hundred pages.
+扔 | "To throw (away)". | 别乱扔垃圾。 | Don't litter. | 把它扔了吧。 | Just throw it away.
+信心 | "Confidence". | 我对你有信心。 | I have faith in you. | 要有信心！ | Believe in yourself!
+博士 | "PhD / doctor (academic)". | 他是博士。 | He has a PhD. | 她在读博士。 | She's doing a PhD.
+故意 | "On purpose / deliberately". | 他是故意的。 | He did it on purpose. | 对不起，我不是故意的。 | Sorry, I didn't mean to.
+看法 | "View / opinion". | 你对这件事有什么看法？ | What's your view on this? | 我同意你的看法。 | I agree with your view.
+浪漫 | "Romantic". | 这个地方很浪漫。 | This place is romantic. | 他是个很浪漫的人。 | He's a very romantic person.
+减少 | "To reduce / decrease". | 我想减少吃糖。 | I want to cut down on sugar. | 人数减少了。 | The number of people has gone down.
+辛苦 | "Hard / tiring". 辛苦了 = thanks for your hard work. | 辛苦了！ | Thanks for all your hard work! | 这个工作很辛苦。 | This job is tough.
+剩 | "To be left (over)". | 还剩多少钱？ | How much money is left? | 只剩一个了。 | There's only one left.
+正好 | "Just right / happen to". | 你来得正好！ | You've come at just the right time! | 我正好有空。 | I happen to be free.
+主动 | "On one's own initiative / proactive". | 他主动帮我。 | He offered to help me. | 你要主动一点儿。 | You should take more initiative.
+硬 | "Hard / stiff". | 这个床太硬了。 | This bed is too hard. | 面包很硬。 | The bread is hard.
+限制 | "To limit / restrict", also "limit". | 时间有限制吗？ | Is there a time limit? | 这儿限制速度。 | There's a speed limit here.
+判断 | "To judge / assess", also "judgement". | 很难判断。 | It's hard to say. | 你的判断是对的。 | Your judgement was right.
+现代 | "Modern". | 这是一个很现代的城市。 | This is a very modern city. | 我喜欢现代艺术。 | I like modern art.
+弹 | "To play" (piano, guitar). | 你会弹钢琴吗？ | Can you play the piano? | 他在弹吉他。 | He's playing guitar.
+有趣 | "Interesting / fun". | 这个游戏很有趣。 | This game is fun. | 他是一个很有趣的人。 | He's a fun person.
+公里 | "Kilometre". | 这儿离机场二十公里。 | It's twenty kilometres from here to the airport. | 我每天跑五公里。 | I run five kilometres a day.
+工资 | "Wages / salary". | 你的工资高吗？ | Is your salary high? | 今天发工资。 | It's payday today.
+好处 | "Benefit / advantage". | 运动有很多好处。 | Exercise has lots of benefits. | 这对你有好处。 | This is good for you.
+伤心 | "Sad / heartbroken". | 别伤心了。 | Don't be sad. | 她伤心地哭了。 | She cried her heart out.
+区别 | "Difference", and "to distinguish". | 这两个有什么区别？ | What's the difference between these two? | 没什么区别。 | There's no real difference.
+暗 | "Dark / dim". | 房间太暗了。 | The room is too dark. | 天暗了。 | It's getting dark.
+将来 | "The future / in future". | 你将来想做什么？ | What do you want to do in the future? | 将来我想去中国。 | In future I want to go to China.
+聊天 | "To chat". | 我们聊聊天吧。 | Let's have a chat. | 我喜欢跟你聊天。 | I like chatting with you.
+小说 | "Novel". | 我在看一本小说。 | I'm reading a novel. | 这本小说很有意思。 | This novel is interesting.
+鼓励 | "To encourage", also "encouragement". | 谢谢你的鼓励。 | Thanks for your encouragement. | 老师鼓励我多说。 | The teacher encourages me to speak more.
+理想 | "Ideal / dream", also "ideal" (adj). | 你的理想是什么？ | What's your dream? | 这个工作很理想。 | This job is ideal.
+后悔 | "To regret". | 我很后悔。 | I really regret it. | 你会后悔的。 | You'll regret it.
+举办 | "To hold / host" (an event). | 我们举办了一个晚会。 | We held a party. | 奥运会在北京举办过。 | The Olympics were held in Beijing.
+感动 | "Moved / touched". | 我很感动。 | I'm really touched. | 这个电影很感动人。 | This film is very moving.
+顾客 | "Customer". | 顾客很多。 | There are lots of customers. | 顾客就是上帝。 | The customer is king.
+组成 | "To form / make up". | 我们组成了一个小组。 | We formed a group. | 这个队由五个人组成。 | This team is made up of five people.
+流行 | "Popular / fashionable", and "to be in fashion". | 这首歌很流行。 | This song is popular. | 现在流行这个。 | This is in fashion now.
+整理 | "To tidy up / sort out". | 我在整理房间。 | I'm tidying my room. | 请整理一下你的东西。 | Please sort out your things.
+吵 | "Noisy", and "to argue". | 这儿太吵了。 | It's too noisy here. | 他们在吵架。 | They're arguing.
+丰富 | "Rich / plentiful". | 他的经验很丰富。 | He has a wealth of experience. | 这儿的菜很丰富。 | There's a wide choice of dishes here.
+原谅 | "To forgive". | 请原谅我。 | Please forgive me. | 我原谅你了。 | I forgive you.
+肚子 | "Belly / stomach". | 我肚子疼。 | I have a stomach ache. | 我肚子饿了。 | I'm hungry.
+平时 | "Normally / usually". | 你平时几点起床？ | What time do you normally get up? | 我平时不喝酒。 | I don't usually drink.
+辣 | "Spicy / hot". | 你能吃辣的吗？ | Can you eat spicy food? | 这个太辣了！ | This is too spicy!
+作者 | "Author / writer". | 这本书的作者是谁？ | Who's the author of this book? | 我很喜欢这个作者。 | I really like this writer.
+质量 | "Quality". | 这个质量很好。 | This is good quality. | 质量怎么样？ | How's the quality?
+愉快 | "Happy / pleasant". | 祝你周末愉快！ | Have a nice weekend! | 我们聊得很愉快。 | We had a pleasant chat.
+寄 | "To post / mail". | 我去邮局寄信。 | I'm going to the post office to post a letter. | 我给你寄了一个包裹。 | I've sent you a parcel.
+准确 | "Accurate / exact". | 时间很准确。 | The time is exact. | 你的发音很准确。 | Your pronunciation is spot on.
+详细 | "Detailed / in detail". | 请详细说明。 | Please explain in detail. | 这个地图很详细。 | This map is very detailed.
+禁止 | "To forbid / prohibit". | 禁止抽烟。 | No smoking. | 这儿禁止停车。 | No parking here.
+圆 | "Round / circular". | 今天的月亮很圆。 | The moon is full tonight. | 这张桌子是圆的。 | This table is round.
+冷静 | "Calm / composed". | 冷静一下！ | Calm down! | 他很冷静。 | He's very calm.
+购物 | "To shop / shopping". | 我喜欢去购物。 | I like going shopping. | 网上购物很方便。 | Online shopping is convenient.
+数量 | "Quantity / amount". | 数量不够。 | There isn't enough. | 请写数量。 | Please write the quantity.
+勇敢 | "Brave". | 你很勇敢。 | You're very brave. | 勇敢一点儿！ | Be brave!
+巧克力 | "Chocolate". | 我喜欢吃巧克力。 | I like chocolate. | 这块巧克力很甜。 | This chocolate is sweet.
+富 | "Rich / wealthy". | 他家很富。 | His family is wealthy. | 这个国家很富。 | This country is rich.
+骄傲 | "Proud", and "arrogant". | 我为你骄傲。 | I'm proud of you. | 别太骄傲。 | Don't get too cocky.
+性格 | "Personality / character". | 他性格很好。 | He has a great personality. | 我们性格不一样。 | We have different personalities.
+降低 | "To lower / reduce". | 价格降低了。 | The price has come down. | 请降低声音。 | Please lower your voice.
+果然 | "Sure enough / as expected". | 他果然来了。 | Sure enough, he came. | 果然下雨了。 | Just as expected, it rained.
+随着 | "Along with / as". | 随着时间的过去，我习惯了。 | As time went by, I got used to it. | 随着天气变冷，人们穿得更多了。 | As it gets colder, people wear more.
+只好 | "To have to / be forced to". | 没车了，我们只好走路回家。 | There were no buses left, so we had to walk home. | 他不在，我只好等。 | He wasn't in, so I had to wait.
+密码 | "Password / PIN". | 无线网的密码是多少？ | What's the Wi-Fi password? | 我忘了密码。 | I forgot the password.
+亚洲 | "Asia". | 中国在亚洲。 | China is in Asia. | 我想去亚洲旅游。 | I want to travel in Asia.
+道歉 | "To apologise". | 我向你道歉。 | I apologise to you. | 你应该道歉。 | You should apologise.
+趟 | Measure word for trips: "a trip / a time". | 我去一趟超市。 | I'm popping to the supermarket. | 我去过一趟北京。 | I've been to Beijing once.
+软 | "Soft". | 这个床很软。 | This bed is soft. | 面包很软。 | The bread is soft.
+访问 | "To visit / interview", and "to access" (a website). | 总统访问了中国。 | The president visited China. | 我访问了他们的网站。 | I visited their website.
+森林 | "Forest". | 森林里有很多动物。 | There are lots of animals in the forest. | 我们去森林里散步吧。 | Let's go for a walk in the forest.
+友好 | "Friendly". | 这儿的人很友好。 | People here are very friendly. | 他对我很友好。 | He's very friendly to me.
+尝 | "To taste / try" (food). | 你尝尝这个。 | Try this. | 我尝了一下，很好吃。 | I had a taste, it's delicious.
+亿 | "Hundred million". | 中国有十四亿人。 | China has 1.4 billion people. | 一亿块 | a hundred million yuan
+对话 | "Dialogue / conversation". | 我们来练习对话吧。 | Let's practise a dialogue. | 这段对话很有用。 | This conversation is really useful.
+收拾 | "To tidy up / pack". | 我在收拾行李。 | I'm packing my bags. | 快收拾一下房间。 | Hurry and tidy the room.
+广播 | "Broadcast / radio", and "to announce". | 我在听广播。 | I'm listening to the radio. | 机场广播说飞机晚了。 | The airport announced the flight was delayed.
+逐渐 | "Gradually". | 天气逐渐变冷了。 | The weather is gradually getting colder. | 我逐渐习惯了。 | I gradually got used to it.
+钥匙 | "Key". | 我的钥匙不见了。 | My keys are missing. | 别忘了带钥匙。 | Don't forget your keys.
+酸 | "Sour", and "sore / aching" (muscles). | 这个苹果很酸。 | This apple is sour. | 我的腿很酸。 | My legs are aching.
+污染 | "Pollution", and "to pollute". | 这儿空气污染很严重。 | The air pollution here is serious. | 别污染环境。 | Don't pollute the environment.
+温度 | "Temperature". | 今天温度多少？ | What's the temperature today? | 温度很高。 | The temperature is high.
+孤单 | "Lonely / alone". | 我一个人很孤单。 | I'm lonely on my own. | 别让他孤单。 | Don't leave him on his own.
+饮料 | "Drink / beverage". | 你想喝什么饮料？ | What would you like to drink? | 冰箱里有饮料。 | There are drinks in the fridge.
+宽 | "Wide / broad". | 这条路很宽。 | This road is wide. | 这条裤子太宽了。 | These trousers are too loose.
+例如 | "For example / such as". | 我喜欢运动，例如跑步和游泳。 | I like sport, such as running and swimming. | 例如这个字。 | Take this character, for example.
+祝贺 | "To congratulate", also "congratulations". | 祝贺你！ | Congratulations! | 祝贺你考试通过了！ | Congrats on passing the exam!
+批评 | "To criticise", also "criticism". | 老师批评了他。 | The teacher told him off. | 谢谢你的批评。 | Thanks for the feedback.
+重视 | "To take seriously / value". | 我们很重视这件事。 | We take this very seriously. | 公司重视人才。 | The company values talent.
+增长 | "To grow / increase", also "growth". | 经济增长很快。 | The economy is growing fast. | 人口增长了。 | The population has grown.
+相反 | "Opposite / on the contrary". | 正好相反。 | It's the exact opposite. | 他跟我的看法相反。 | His opinion is the opposite of mine.
+抬 | "To lift / raise / carry (together)". | 请抬头。 | Please look up. | 我们一起抬桌子吧。 | Let's lift the table together.
+主意 | "Idea / plan". | 好主意！ | Good idea! | 我改变主意了。 | I've changed my mind.
+扩大 | "To expand / enlarge". | 公司在扩大。 | The company is expanding. | 我们要扩大市场。 | We need to grow our market.
+奖金 | "Bonus / prize money". | 年底有奖金。 | There's a bonus at the end of the year. | 他拿了很多奖金。 | He got a big bonus.
+盐 | "Salt". | 请少放点儿盐。 | Please use less salt. | 菜里放盐了吗？ | Did you put salt in the dish?
+难受 | "Unwell / uncomfortable", and "upset". | 我肚子难受。 | My stomach feels bad. | 听到这个消息，我很难受。 | I was upset to hear the news.
+民族 | "Ethnic group / nation". | 中国有五十六个民族。 | China has 56 ethnic groups. | 你是什么民族？ | What's your ethnicity?
+航班 | "Flight". | 你的航班几点起飞？ | What time does your flight take off? | 航班晚点了。 | The flight is delayed.
+偶尔 | "Occasionally / once in a while". | 我偶尔喝咖啡。 | I drink coffee now and then. | 他偶尔来看我。 | He visits me occasionally.
+约会 | "Date / appointment", and "to go on a date". | 我今晚有约会。 | I have a date tonight. | 他们在约会。 | They're dating.
+受不了 | "Can't stand / can't bear". | 我受不了这么热的天气。 | I can't stand this heat. | 太吵了，受不了！ | It's too noisy, I can't take it!
+厚 | "Thick". | 这本书很厚。 | This book is thick. | 冬天要穿厚衣服。 | Wear thick clothes in winter.
+护士 | "Nurse". | 她是一名护士。 | She's a nurse. | 护士，我需要帮助。 | Nurse, I need help.
+参观 | "To visit / tour" (a place). | 我们去参观博物馆吧。 | Let's go and visit the museum. | 欢迎来参观！ | Welcome to visit!
+顺便 | "While you're at it / on the way". | 你去超市的时候，顺便买点儿水。 | When you go to the supermarket, grab some water too. | 我顺便来看看你。 | I dropped by to see you.
+友谊 | "Friendship". | 我们的友谊很长。 | Our friendship goes way back. | 友谊第一！ | Friendship first!
+笨 | "Stupid / clumsy". | 我真笨！ | I'm so silly! | 他不笨，只是不努力。 | He's not stupid, just lazy.
+沙发 | "Sofa". | 请坐在沙发上。 | Please sit on the sofa. | 这个沙发很舒服。 | This sofa is comfortable.
+耐心 | "Patient", also "patience". | 请耐心等一下。 | Please wait patiently. | 老师很有耐心。 | The teacher is very patient.
+开玩笑 | "To joke / kid". | 我在开玩笑。 | I'm joking. | 别开玩笑了！ | Stop kidding around!
+反映 | "To reflect / report (a problem)". | 我会向经理反映这个问题。 | I'll raise this with the manager. | 这反映了一个问题。 | This reflects a problem.
+植物 | "Plant". | 我家有很多植物。 | We have lots of plants at home. | 这是什么植物？ | What plant is this?
+笔记本 | "Notebook", and "laptop". | 我买了一个新笔记本。 | I bought a new notebook. | 我用笔记本电脑工作。 | I work on a laptop.
+对面 | "Opposite / across from". | 银行在超市对面。 | The bank is opposite the supermarket. | 他坐在我对面。 | He's sitting across from me.
+信用卡 | "Credit card". | 可以用信用卡吗？ | Can I use a credit card? | 我没带信用卡。 | I didn't bring my credit card.
+减肥 | "To lose weight / diet". | 我在减肥。 | I'm on a diet. | 你不用减肥。 | You don't need to lose weight.
+其次 | "Secondly / next". | 首先是价格，其次是质量。 | First is price, second is quality. | 其次，我们要考虑时间。 | Secondly, we need to consider timing.
+敲 | "To knock". | 有人在敲门。 | Someone's knocking at the door. | 请先敲门。 | Please knock first.
+脾气 | "Temper / temperament". | 他脾气很好。 | He's very easy-going. | 别发脾气。 | Don't lose your temper.
+翻译 | "To translate", also "translator / translation". | 你能帮我翻译吗？ | Can you translate for me? | 她是一名翻译。 | She's a translator.
+烦恼 | "Worries / troubles", and "worried". | 你有什么烦恼？ | What's bothering you? | 别烦恼了。 | Stop worrying.
+特点 | "Characteristic / feature". | 这个城市有什么特点？ | What's special about this city? | 他的特点是很认真。 | What stands out about him is how conscientious he is.
+往往 | "Often / tend to". | 周末人往往很多。 | It's often busy at weekends. | 他往往很晚才睡。 | He tends to go to bed late.
+风景 | "Scenery / view". | 这儿的风景很美。 | The scenery here is beautiful. | 我们去看风景吧。 | Let's go and see the views.
+笑话 | "Joke", and "to laugh at". | 给我讲个笑话吧。 | Tell me a joke. | 别笑话我。 | Don't laugh at me.
+海洋 | "Ocean / sea". | 我喜欢海洋。 | I love the ocean. | 海洋里有很多鱼。 | There are lots of fish in the ocean.
+窗户 | "Window". | 请开窗户。 | Please open the window. | 窗户外面有一棵树。 | There's a tree outside the window.
+不但 | "Not only". Paired with 而且 / 还. | 他不但聪明，而且很努力。 | He's not only smart but also hard-working. | 这儿不但便宜，还很干净。 | It's not only cheap here but clean too.
+代替 | "To replace / stand in for". | 你能代替我去吗？ | Can you go in my place? | 没有人能代替你。 | No one can replace you.
+家具 | "Furniture". | 我想买新家具。 | I want to buy new furniture. | 这些家具很旧了。 | This furniture is old.
+棵 | Measure word for trees and plants. | 一棵树 | a tree | 院子里有三棵树。 | There are three trees in the yard.
+商量 | "To discuss / talk over". | 我们商量一下吧。 | Let's talk it over. | 我要跟妻子商量。 | I need to discuss it with my wife.
+狮子 | "Lion". | 我在动物园看到了狮子。 | I saw a lion at the zoo. | 狮子很大。 | Lions are big.
+稍微 | "Slightly / a little". | 请稍微等一下。 | Please wait a moment. | 稍微贵了一点儿。 | It's a little on the expensive side.
+汗 | "Sweat". 出汗 = to sweat. | 我出了很多汗。 | I'm sweating a lot. | 太热了，满头大汗。 | It's so hot, I'm drenched in sweat.
+缺少 | "To lack / be short of". | 我们缺少时间。 | We're short on time. | 你缺少什么？ | What are you missing?
+阅读 | "To read", also "reading" (formal). | 我每天阅读一个小时。 | I read for an hour every day. | 阅读很重要。 | Reading is important.
+穷 | "Poor". | 他小时候家里很穷。 | His family was poor when he was young. | 我现在很穷。 | I'm broke right now.
+打扮 | "To dress up / get ready". | 她打扮得很漂亮。 | She's all dressed up. | 你今天打扮得真好看。 | You look great today.
+座位 | "Seat". | 这个座位有人吗？ | Is this seat taken? | 请回到你的座位。 | Please return to your seat.
+首都 | "Capital (city)". | 中国的首都是北京。 | The capital of China is Beijing. | 你们国家的首都是哪儿？ | What's the capital of your country?
+吃惊 | "Surprised / shocked". | 我很吃惊。 | I'm shocked. | 这个消息让我很吃惊。 | This news surprised me.
+忽然 | "Suddenly". | 他忽然笑了。 | He suddenly laughed. | 忽然下雨了。 | It suddenly started raining.
+羡慕 | "To envy / admire". | 我很羡慕你。 | I'm jealous of you. | 他羡慕我的工作。 | He envies my job.
+报名 | "To sign up / register". | 我报名参加了比赛。 | I signed up for the competition. | 在哪儿报名？ | Where do I register?
+脏 | "Dirty". | 我的衣服脏了。 | My clothes are dirty. | 这儿太脏了。 | It's too dirty here.
+极其 | "Extremely" (formal). | 这件事极其重要。 | This is extremely important. | 他极其认真。 | He's extremely conscientious.
+日记 | "Diary". | 我每天写日记。 | I write in my diary every day. | 别看我的日记！ | Don't read my diary!
+同情 | "To sympathise with", also "sympathy". | 我很同情他。 | I feel for him. | 我不需要同情。 | I don't need sympathy.
+逛 | "To stroll / browse" (shops). 逛街 = go shopping. | 我们去逛街吧。 | Let's go shopping. | 我随便逛逛。 | I'm just browsing.
+总结 | "To sum up", also "summary". | 我来总结一下。 | Let me sum up. | 请写一个总结。 | Please write a summary.
+打扰 | "To disturb / bother". | 对不起，打扰一下。 | Sorry to bother you. | 别打扰他。 | Don't disturb him.
+幽默 | "Humorous / funny". | 他很幽默。 | He's very funny. | 你真幽默！ | You're so funny!
+误会 | "Misunderstanding", and "to misunderstand". | 这是个误会。 | It's a misunderstanding. | 你误会我了。 | You've misunderstood me.
+抱歉 | "Sorry / apologetic" (a bit more formal than 对不起). | 很抱歉，我来晚了。 | I'm very sorry I'm late. | 抱歉，我不知道。 | Sorry, I don't know.
+师傅 | "Master", and a polite word for drivers, chefs and workers. | 师傅，去机场。 | To the airport, please. (to a driver) | 师傅，这个能修吗？ | Excuse me, can this be fixed?
+朵 | Measure word for flowers and clouds. | 一朵花 | a flower | 天上有几朵云。 | There are a few clouds in the sky.
+镜子 | "Mirror". | 她在照镜子。 | She's looking in the mirror. | 镜子在哪儿？ | Where's the mirror?
+合格 | "Qualified / up to standard / to pass". | 产品质量合格。 | The product meets quality standards. | 他考试合格了。 | He passed the exam.
+亲戚 | "Relatives". | 春节我们去看亲戚。 | We visit relatives at Chinese New Year. | 他是我的亲戚。 | He's a relative of mine.
+力气 | "Strength / effort". | 我没有力气了。 | I have no energy left. | 他力气很大。 | He's very strong.
+缺点 | "Shortcoming / weakness". | 每个人都有缺点。 | Everyone has their flaws. | 这个的缺点是太贵。 | The downside of this is that it's too expensive.
+抽烟 | "To smoke". | 这儿不能抽烟。 | You can't smoke here. | 你抽烟吗？ | Do you smoke?
+起飞 | "To take off" (plane). | 飞机几点起飞？ | What time does the plane take off? | 飞机起飞了。 | The plane has taken off.
+网球 | "Tennis". | 你会打网球吗？ | Can you play tennis? | 我们周末打网球吧。 | Let's play tennis this weekend.
+老虎 | "Tiger". | 动物园有老虎吗？ | Are there tigers at the zoo? | 老虎很危险。 | Tigers are dangerous.
+乘坐 | "To ride / travel by" (formal, = 坐). | 欢迎乘坐本次航班。 | Welcome aboard this flight. | 请乘坐电梯到三楼。 | Please take the lift to the third floor.
+诚实 | "Honest". | 他很诚实。 | He's very honest. | 做人要诚实。 | Be honest.
+集合 | "To gather / assemble". | 我们几点集合？ | What time do we meet up? | 明天八点在门口集合。 | We'll gather at the entrance at eight tomorrow.
+孙子 | "Grandson" (son's son). | 这是我的孙子。 | This is my grandson. | 爷爷很爱他的孙子。 | Grandpa adores his grandson.
+优点 | "Strength / advantage / merit". | 他的优点是很认真。 | His strength is that he's conscientious. | 这个方法有很多优点。 | This method has many advantages.
+猴子 | "Monkey". | 猴子很聪明。 | Monkeys are clever. | 树上有一只猴子。 | There's a monkey in the tree.
+来不及 | "Not enough time / too late to". | 来不及了，快走！ | There's no time, go! | 我来不及吃早饭。 | I didn't have time for breakfast.
+普遍 | "Common / widespread". | 这个问题很普遍。 | This problem is very common. | 普遍来说，大家都同意。 | Generally speaking, everyone agrees.
+入口 | "Entrance". | 入口在哪儿？ | Where's the entrance? | 我在入口等你。 | I'll wait for you at the entrance.
+加班 | "To work overtime". | 我今天要加班。 | I have to work late today. | 你经常加班吗？ | Do you often work overtime?
+热闹 | "Lively / bustling". | 这儿很热闹。 | It's lively here. | 春节很热闹。 | Chinese New Year is full of life.
+散步 | "To go for a walk / stroll". | 我们去散步吧。 | Let's go for a walk. | 我每天晚上散步。 | I go for a walk every evening.
+顺序 | "Order / sequence". | 请按顺序排队。 | Please queue in order. | 顺序不对。 | The order is wrong.
+懒 | "Lazy". | 我今天很懒。 | I'm feeling lazy today. | 别这么懒！ | Don't be so lazy!
+大夫 | "Doctor" (spoken). | 大夫，我头疼。 | Doctor, I have a headache. | 我去看大夫。 | I'm going to see the doctor.
+准时 | "On time / punctual". | 请准时到。 | Please arrive on time. | 火车准时出发了。 | The train left on time.
+盒子 | "Box". | 盒子里有什么？ | What's in the box? | 这个盒子很漂亮。 | This box is pretty.
+得意 | "Pleased with oneself / smug". | 他很得意。 | He's very pleased with himself. | 别太得意了！ | Don't get too smug!
+礼貌 | "Polite / manners". | 他很有礼貌。 | He's very polite. | 这样不礼貌。 | That's rude.
+推迟 | "To postpone / delay". | 会议推迟了。 | The meeting has been postponed. | 我们推迟一天吧。 | Let's push it back a day.
+饼干 | "Biscuit / cracker". | 我饿了，有饼干吗？ | I'm hungry, are there any biscuits? | 这些饼干很好吃。 | These biscuits are tasty.
+中文 | "Chinese (language)", especially written. | 你会写中文吗？ | Can you write Chinese? | 这本书是中文的。 | This book is in Chinese.
+性别 | "Gender / sex" (on forms). | 请写你的性别。 | Please write your gender. | 性别：男 | Sex: male
+袜子 | "Socks". | 我买了两双袜子。 | I bought two pairs of socks. | 你的袜子破了。 | Your sock has a hole in it.
+气候 | "Climate". | 这儿的气候怎么样？ | What's the climate like here? | 南方气候很热。 | The climate in the south is hot.
+毛巾 | "Towel". | 请给我一条毛巾。 | Please give me a towel. | 毛巾在洗手间里。 | The towels are in the bathroom.
+鼓掌 | "To applaud / clap". | 大家都鼓掌了。 | Everyone applauded. | 请大家鼓掌欢迎！ | Please give a warm welcome!
+瓶子 | "Bottle". | 这个瓶子是空的。 | This bottle is empty. | 请把瓶子给我。 | Please pass me the bottle.
+传真 | "Fax". | 请发传真给我。 | Please fax it to me. | 你有传真号码吗？ | Do you have a fax number?
+害羞 | "Shy". | 她很害羞。 | She's shy. | 别害羞！ | Don't be shy!
+握手 | "To shake hands". | 他们握手了。 | They shook hands. | 很高兴跟你握手。 | Pleased to shake your hand.
+来得及 | "There's still time / can make it". | 现在去还来得及。 | There's still time if we go now. | 来得及吗？ | Will we make it?
+咳嗽 | "To cough". | 我一直咳嗽。 | I can't stop coughing. | 你咳嗽得很厉害。 | You have a bad cough.
+研究生 | "Graduate / postgraduate student". | 我是研究生。 | I'm a postgraduate student. | 她在读研究生。 | She's doing a master's.
+出差 | "To go on a business trip". | 我下周去上海出差。 | I'm going to Shanghai on business next week. | 他经常出差。 | He travels for work a lot.
+按时 | "On time / on schedule". | 请按时吃药。 | Please take your medicine on time. | 我按时完成了工作。 | I finished the work on schedule.
+流泪 | "To shed tears". | 她感动得流泪了。 | She was moved to tears. | 别流泪了。 | Don't cry.
+咸 | "Salty". | 这个菜太咸了。 | This dish is too salty. | 我不喜欢咸的。 | I don't like salty things.
+加油站 | "Petrol station". | 附近有加油站吗？ | Is there a petrol station nearby? | 我们在加油站停一下。 | Let's stop at the petrol station.
+节约 | "To save / economise". | 我们要节约用水。 | We need to save water. | 节约时间 | to save time
+招聘 | "To recruit / hire". | 公司在招聘新人。 | The company is hiring. | 你看到招聘广告了吗？ | Did you see the job ad?
+活泼 | "Lively / energetic" (personality). | 这个孩子很活泼。 | This child is very lively. | 她性格很活泼。 | She has a bubbly personality.
+干燥 | "Dry" (weather, skin). | 北方冬天很干燥。 | Winter in the north is very dry. | 我的皮肤很干燥。 | My skin is dry.
+签证 | "Visa". | 我需要签证吗？ | Do I need a visa? | 我的签证下来了。 | My visa came through.
+暖和 | "Warm" (pleasantly). | 今天很暖和。 | It's nice and warm today. | 房间里很暖和。 | It's warm in the room.
+打印 | "To print". | 请帮我打印一下。 | Please print this for me. | 打印机坏了。 | The printer is broken.
+农村 | "Countryside / rural area". | 我爷爷住在农村。 | My grandpa lives in the countryside. | 农村空气很好。 | The air in the countryside is clean.
+排列 | "To arrange / line up". | 请按顺序排列。 | Please arrange them in order. | 书排列得很整齐。 | The books are neatly arranged.
+窄 | "Narrow". | 这条路很窄。 | This road is narrow. | 鞋子有点儿窄。 | The shoes are a bit tight.
+积累 | "To accumulate / build up". | 我积累了很多经验。 | I've built up a lot of experience. | 每天积累一点儿。 | Build up a little every day.
+整齐 | "Neat / tidy / orderly". | 房间很整齐。 | The room is tidy. | 请排整齐。 | Please line up neatly.
+表格 | "Form / table". | 请填一下这个表格。 | Please fill in this form. | 我做了一个表格。 | I made a table.
+表扬 | "To praise", also "praise". | 老师表扬了他。 | The teacher praised him. | 谢谢你的表扬。 | Thanks for the compliment.
+硕士 | "Master's degree". | 我有硕士学位。 | I have a master's degree. | 她在读硕士。 | She's doing a master's.
+牙膏 | "Toothpaste". | 牙膏用完了。 | We're out of toothpaste. | 我要买牙膏。 | I need to buy toothpaste.
+长城 | "The Great Wall". | 我想去长城。 | I want to go to the Great Wall. | 你去过长城吗？ | Have you been to the Great Wall?
+做生意 | "To do business". | 他在做生意。 | He's in business. | 我想跟你做生意。 | I'd like to do business with you.
+请客 | "To treat (someone to a meal)". | 今天我请客！ | Today's on me! | 谁请客？ | Who's paying?
+请假 | "To ask for time off". | 我明天要请假。 | I need to take tomorrow off. | 他请了三天假{jià}。 | He took three days off.
+乒乓球 | "Table tennis / ping-pong". | 你会打乒乓球吗？ | Can you play table tennis? | 我们去打乒乓球吧。 | Let's play ping-pong.
+导游 | "Tour guide". | 我们的导游很好。 | Our tour guide is great. | 她是一名导游。 | She's a tour guide.
+叶子 | "Leaf". | 秋天叶子变黄了。 | The leaves turn yellow in autumn. | 树上的叶子很绿。 | The leaves on the tree are green.
+打折 | "To give a discount". 打八折 = 20% off. | 现在打折吗？ | Is there a discount now? | 这件衣服打八折。 | This piece of clothing is 20% off.
+洗衣机 | "Washing machine". | 洗衣机坏了。 | The washing machine is broken. | 把衣服放进洗衣机里。 | Put the clothes in the washing machine.
+堵车 | "Traffic jam / to be jammed". | 路上堵车了。 | There's a traffic jam. | 早上经常堵车。 | The traffic is often bad in the mornings.
+西红柿 | "Tomato". | 我想吃西红柿炒鸡蛋。 | I'd like tomato and egg stir-fry. | 西红柿多少钱一斤？ | How much are tomatoes per jin?
+个子 | "Height / build". | 他个子很高。 | He's tall. | 你个子多高？ | How tall are you?
+大使馆 | "Embassy". | 大使馆在哪儿？ | Where's the embassy? | 我要去大使馆办签证。 | I need to go to the embassy for a visa.
+饺子 | "Dumplings". | 春节我们吃饺子。 | We eat dumplings at Chinese New Year. | 你会包饺子吗？ | Can you make dumplings?
+垃圾桶 | "Rubbish bin". | 垃圾桶在哪儿？ | Where's the bin? | 请把垃圾扔进垃圾桶。 | Please put the rubbish in the bin.
+塑料袋 | "Plastic bag". | 你要塑料袋吗？ | Do you need a plastic bag? | 我不要塑料袋，谢谢。 | No bag, thanks.
+养成 | "To develop / form" (a habit). | 我养成了早起的习惯。 | I've got into the habit of getting up early. | 要养成好习惯。 | Build good habits.
+打针 | "To give / get an injection". | 我不想打针。 | I don't want an injection. | 医生给我打了一针。 | The doctor gave me an injection.
+理发 | "To get a haircut". | 我想去理发。 | I want to get a haircut. | 你在哪儿理发？ | Where do you get your hair cut?
+语法 | "Grammar". | 汉语语法不难。 | Chinese grammar isn't hard. | 这个语法我不懂。 | I don't understand this grammar point.
+干杯 | "Cheers! / to toast". | 干杯！ | Cheers! | 为我们的友谊干杯！ | Here's to our friendship!
+复印 | "To photocopy". | 请帮我复印一下。 | Please photocopy this for me. | 复印机在哪儿？ | Where's the photocopier?
+留学 | "To study abroad". | 我想去中国留学。 | I want to study in China. | 他在美国留学。 | He's studying in America.
+湿润 | "Moist / humid". | 南方的空气很湿润。 | The air in the south is humid. | 这儿气候很湿润。 | The climate here is humid.
+羽毛球 | "Badminton". | 我们去打羽毛球吧。 | Let's play badminton. | 你喜欢打羽毛球吗？ | Do you like playing badminton?
+流利 | "Fluent". | 你的汉语很流利。 | Your Chinese is fluent. | 我想说一口流利的汉语。 | I want to speak fluent Chinese.
+词典 | "Dictionary". | 我查一下词典。 | Let me check the dictionary. | 这本词典很好用。 | This dictionary is very useful.
+凉快 | "Cool" (pleasantly). | 今天很凉快。 | It's nice and cool today. | 树下很凉快。 | It's cool under the tree.
+售货员 | "Shop assistant". | 售货员很热情。 | The shop assistant was very friendly. | 请问售货员在哪儿？ | Excuse me, where's the shop assistant?
+长江 | "The Yangtze River". | 长江是中国最长的河。 | The Yangtze is China's longest river. | 我们坐船游长江。 | We took a boat trip on the Yangtze.
+马虎 | "Careless / sloppy". | 别马虎！ | Don't be careless! | 他做事很马虎。 | He's sloppy in his work.
+寒假 | "Winter holiday". | 寒假你去哪儿？ | Where are you going for the winter holiday? | 寒假快到了。 | The winter holiday is almost here.
+人民币 | "RMB (Chinese currency)". | 我想换人民币。 | I want to exchange some RMB. | 一共一百块人民币。 | That's 100 RMB altogether.
+粗心 | "Careless". | 我太粗心了。 | I was too careless. | 别那么粗心。 | Don't be so careless.
+预习 | "To prepare / preview" (a lesson). | 请预习第五课。 | Please prepare lesson five. | 我预习了明天的课。 | I've prepared tomorrow's lesson.
+京剧 | "Peking opera". | 我想看京剧。 | I want to see Peking opera. | 你听过京剧吗？ | Have you heard Peking opera?
+分之 | Fractions: X 分之 Y = Y out of X. | 三分之一 | one third | 百分之五十 | fifty percent
+填空 | "To fill in the blanks". | 请填空。 | Please fill in the blanks. | 这道填空题很难。 | This fill-in-the-blank question is hard.
+放暑假 | "To be on summer holiday". | 我们七月放暑假。 | Our summer holiday starts in July. | 放暑假你做什么？ | What do you do in the summer holidays?

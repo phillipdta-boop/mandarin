@@ -1,5 +1,5 @@
 """Records one MP3 per word into audio/ with Microsoft's Xiaoxiao neural voice (edge-tts).
-Also records every sentence in sentences.js into s/.
+Also records every sentence in sentences.js and every example in examples.js into s/.
 Usage: python tools/build-audio.py   (skips clips that already exist; re-run to fill gaps)
 Word file = Unicode code points in hex joined by '-', e.g. 我们 -> audio/6211-4eec.mp3 (audioName() in app.js).
 Sentence file = s/<FNV-1a hash of the sentence text>.mp3 (sentAudio() in app.js)."""
@@ -18,7 +18,9 @@ def name(h): return '-'.join(format(ord(c), 'x') for c in h) + '.mp3'
 
 def sentences():
     src = open(os.path.join(ROOT, 'sentences.js'), encoding='utf8').read()
-    return [''.join(t.split('|')[0] for t in zh.split(' ')) for zh in re.findall(r"\[\s*'([^']+)'\s*,", src)]
+    ss = [''.join(t.split('|')[0] for t in zh.split(' ')) for zh in re.findall(r"\[\s*'([^']+)'\s*,", src)]
+    ex = json.loads(re.search(r'const EXAMPLES=(\{.*\});', open(os.path.join(ROOT, 'examples.js'), encoding='utf8').read(), re.S).group(1))
+    return list(dict.fromkeys(ss + [x[0] for _, exs in ex.values() for x in exs]))
 
 def fnv(text):
     h = 0x811c9dc5

@@ -167,6 +167,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tile .tp { font-size: 12px; line-height: 1.2; } .tile .th { font-family: var(--zh); font-size: 24px; line-height: 1.25; }
 .res { font-weight: 700; margin: 8px 0 2px; } .res.ok { color: var(--good); } .res.bad { color: var(--again); }
 
+/* Usage note and example sentences */
+.use { width: 100%; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); text-align: left; }
+.unote { margin: 0 0 8px; font-size: 14px; color: var(--mute); }
+.ex { position: relative; display: block; width: 100%; border: 0; border-radius: 12px; background: var(--bg);
+  padding: 8px 44px 8px 12px; margin-top: 8px; text-align: left; }
+.ex span { display: block; }
+.exz { font-family: var(--zh); font-size: 20px; line-height: 1.35; }
+.exz b { color: var(--red); font-weight: 600; }
+.exp { font-size: 13px; color: var(--mute); margin-top: 2px; }
+.exe { font-size: 14px; margin-top: 2px; }
+.ex .exs { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); color: var(--red); display: flex; }
+.ex .exs svg { width: 20px; height: 20px; fill: currentColor; }
+#sheet .use { margin-bottom: 8px; }
+
 /* Motion: one easing, short durations, transform and opacity only */
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade-out-down { to { opacity: 0; transform: translateY(12px); } }
@@ -180,8 +194,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes grow-y { from { transform: scaleY(0); } }
 @keyframes ring-in { from { stroke-dashoffset: var(--c); } }
 
-.btn, .grades button, .tile, .chips button, .speak, #tabs button, .wr, .srow, .linkbtn {
+.btn, .grades button, .tile, .ex, .chips button, .speak, #tabs button, .wr, .srow, .linkbtn {
   transition: transform .12s var(--ease), background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+.ex:active { transform: scale(.98); }
 .btn:active, .grades button:active, .tile:active, .speak:active, .chips button:active { transform: scale(.96); }
 .wr:active, .srow:active { background: var(--bg); }
 #tabs .ti { transition: transform .2s var(--ease); }
