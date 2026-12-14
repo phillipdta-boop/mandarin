@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever any app file changes so phones pick up the update.
-const VERSION = 'v5-2026-12-14';
+const VERSION = 'v6-2026-12-14';
 const AUDIO = 'audio-v1'; // recordings are cached separately as they are played, and kept across versions
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'words.js', 'sentences.js', 'examples.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {

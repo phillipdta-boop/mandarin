@@ -81,8 +81,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'tools', 'examples', '*.txt'))):
             ex.append([plain, py, en])
         data[h] = [note, ex]
 
-missing = [h for h in CORE if h not in data]
-print(f'{len(data)} words with examples; Core missing: {len(missing)}', ' '.join(missing[:40]))
+missing = [w[0] for w in WORDS if w[0] not in data]
+print(f'{len(data)} words with examples; missing: {len(missing)}', ' '.join(missing[:40]))
 for w in warn: print('WARN', w)
 for e in errors: print('ERROR', e)
 with open(os.path.join(ROOT, 'examples.js'), 'w', encoding='utf8', newline='\n') as f:

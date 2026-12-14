@@ -81,8 +81,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .s-top .bar i { background: var(--red); transition: width .3s; }
 .s-top .left { font-size: 13px; color: var(--mute); min-width: 34px; text-align: right; }
 .s-body { flex: 1; display: flex; flex-direction: column; padding: 8px 16px; overflow-y: auto; }
-.flash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  background: var(--card); border: 1px solid var(--line); border-radius: 22px;   background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px 20px; min-height: 300px; position: relative; }
+.flash { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 36px 20px 24px; min-height: 300px; position: relative; }
 .tag { position: absolute; top: 14px; left: 16px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
 .tag.new { color: var(--red); }
 .hz { font-family: var(--zh); font-size: 76px; line-height: 1.15; font-weight: 500; margin: 8px 0; word-break: keep-all; }
