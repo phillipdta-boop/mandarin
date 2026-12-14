@@ -2,7 +2,26 @@
 /* Mandarin 1000 — daily vocabulary trainer. All progress is stored on this device (localStorage). */
 
 // ---------- Data ----------
-const W = WORDS.map((w, i) => ({ h: w[0], p: w[1], m: w[2], l: w[3], i }));
+// Short meaning for cards and lists (the full dictionary entry stays in the word sheet).
+const SHORT = {
+  '的': "of; 's (possessive particle)", '个': '(general measure word)', '吗': '(yes/no question particle)',
+  '呢': "(particle: 'and…?', 'what about…?')", '些': 'some; a few', '北京': 'Beijing', '着': '(ongoing action particle: -ing)',
+  '吧': "(suggestion particle: 'let's…', '…right?')", '得': '(links a verb to how / how well)', '啊': '(particle for emphasis or agreement)',
+  '老': 'old; (prefix of familiarity, e.g. 老王)', '发烧': 'to have a fever', '之': '(literary 的: of)', '呀': '(particle of surprise, like 啊)',
+  '份': '(measure word: portions, copies, jobs)', '趟': '(measure word: trips)', '棵': '(measure word: trees, plants)', '以为': 'to (wrongly) think',
+};
+function shortMean(h, m) {
+  if (SHORT[h]) return SHORT[h];
+  const segs = m.split(/;\s*/).map(x => {
+    const outside = x.replace(/\([^)]*\)/g, '').trim();
+    return outside ? x.replace(/\s*\(([^)]{16,})\)/g, '').trim() : x.trim();
+  }).filter(Boolean);
+  const out = [segs[0]];
+  for (const x of segs.slice(1)) { if ((out.join('; ') + '; ' + x).length > 34) break; out.push(x); }
+  const r = out.join('; ');
+  return r.length > 60 ? r.slice(0, 57).replace(/[\s,;:]+\S*$/, '') + '…' : r;
+}
+const W = WORDS.map((w, i) => ({ h: w[0], p: w[1], m: w[2], s: shortMean(w[0], w[2]), l: w[3], i }));
 const BYH = Object.fromEntries(W.map(w => [w.h, w]));
 const CORE = W.filter(w => w.l <= 4);
 const ADV = W.filter(w => w.l === 5);
@@ -146,11 +165,16 @@ function startSession(extraNew) {
   if (!q.length) return render();
   prefetchAudio(q.map(it => audioName(it.h)));
   ses = { q, pos: 0, total: q.length, revealed: false, done: { r: 0, n: 0, again: 0 }, suggest: [], day: t };
-  $('#session').hidden = false;
+  showSession();
   drawCard();
 }
+// Motion helpers: restart a CSS entrance class, and play an exit before hiding.
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function showSession() { const el = $('#session'); el.classList.remove('closing'); el.hidden = false; replay(el, 'opening'); }
 function endSession() {
-  ses = null; $('#session').hidden = true; speechSynthesis && speechSynthesis.cancel(); render();
+  ses = null; audioEl.pause(); speechSynthesis && speechSynthesis.cancel(); render();
+  const el = $('#session'); el.classList.remove('opening'); el.classList.add('closing');
+  setTimeout(() => { if (!ses) { el.hidden = true; el.classList.remove('closing'); el.innerHTML = ''; } }, 200);
 }
 function cur() { return ses.q[ses.pos]; }
 function insertLater(item, gap) { ses.q.splice(Math.min(ses.q.length, ses.pos + 1 + gap), 0, item); ses.total++; }
@@ -161,10 +185,11 @@ function drawCard() {
   const pct = Math.round(ses.pos / ses.total * 100);
   const toneCls = S.settings.tones ? '' : ' notone';
   const long = [...w.h].length > 2 ? ' long' : '';
+  const enter = ses.drawn !== ses.pos ? ' enter' : ''; ses.drawn = ses.pos;
   let body, foot;
   if (it.kind === 'intro') {
-    body = `<div class="flash${toneCls}"><span class="tag new">New word</span><span class="lvlbadge">HSK ${w.l}</span>
-      <div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.m)}</div>
+    body = `<div class="flash${toneCls}${enter}"><span class="tag new">New word</span><span class="lvlbadge">HSK ${w.l}</span>
+      <div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.s)}</div>
       <button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button></div>`;
     foot = `<button class="btn" data-act="learnit">Got it — start learning</button>
       <button class="linkbtn" data-act="knowit">I already know this word</button>`;
@@ -175,19 +200,19 @@ function drawCard() {
     const label = it.kind === 'quiz' ? 'Check' : c.learned ? 'Learned · review' : 'Review';
     const front = dir === 'zh'
       ? `<div class="hz${long}">${ses.revealed ? hzHTML(w) : esc(w.h)}</div>`
-      : `<div class="mean q">${esc(w.m)}</div>`;
+      : `<div class="mean q">${esc(w.s)}</div>`;
     const back = ses.revealed
       ? (dir === 'zh'
-          ? `<div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.m)}</div>`
-          : `<div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div>`)
-        + `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>`
+          ? `<div class="rv"><div class="py">${pyHTML(w.p)}</div><div class="mean">${esc(w.s)}</div>`
+          : `<div class="rv"><div class="hz${long}">${hzHTML(w)}</div><div class="py">${pyHTML(w.p)}</div>`)
+        + `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button></div>`
       : (dir === 'zh' ? `<button class="speak" data-act="speak" aria-label="Play audio">${SPK}</button>` : `<p class="muted small">Say it in Mandarin, then tap to check</p>`);
-    body = `<div class="flash${toneCls}" data-act="reveal"><span class="tag">${label}</span><span class="lvlbadge">HSK ${w.l}</span>${front}${back}</div>`;
+    body = `<div class="flash${toneCls}${enter}" data-act="reveal"><span class="tag">${label}</span><span class="lvlbadge">HSK ${w.l}</span>${front}${back}</div>`;
     if (!ses.revealed) foot = `<button class="btn" data-act="reveal">Show answer</button>`;
     else {
       const g = ['again', 'hard', 'good', 'easy'];
       const names = { again: 'Forgot', hard: 'Hard', good: 'Good', easy: 'Easy' };
-      foot = `<div class="grades">${g.map((k, i) => `<button class="g-${k}" data-grade="${k}">${names[k]}<small>${ivLabel(nextIv(c, k))}</small></button>`).join('')}</div>`
+      foot = `<div class="grades rv">${g.map((k, i) => `<button class="g-${k}" data-grade="${k}">${names[k]}<small>${ivLabel(nextIv(c, k))}</small></button>`).join('')}</div>`
         + (c.learned ? '' : `<button class="linkbtn" data-act="marklearned">I know this well — mark as learned</button>`);
     }
   }
@@ -233,8 +258,8 @@ function drawDone() {
     <div class="s-body"><div class="done"><div class="big">🎉</div><h2>Session complete</h2>
     <p class="muted">${ses.done.n} new word${ses.done.n === 1 ? '' : 's'} · ${ses.done.r} review${ses.done.r === 1 ? '' : 's'}${st ? ` · 🔥 ${st}-day streak` : ''}</p></div>
     ${sug.length ? `<div class="card"><h2>Ready to mark as learned?</h2><p class="muted small">You recalled these after a gap of a week or more. Untick any you're not sure of. Learned words still come back now and then so you keep them.</p>
-      ${sug.map(h => `<label class="cand"><input type="checkbox" checked value="${esc(h)}"><span class="zh">${esc(h)}</span><span><b>${esc(BYH[h].p)}</b><br><span class="small muted">${esc(BYH[h].m)}</span></span></label>`).join('')}
-      <button class="btn" data-act="confirmlearned" style="margin-top:14px">Confirm learned</button></div>` : ''}
+      ${sug.map(h => `<label class="cand"><input type="checkbox" checked value="${esc(h)}"><span class="zh">${esc(h)}</span><span><b>${esc(BYH[h].p)}</b><br><span class="small muted">${esc(BYH[h].s)}</span></span></label>`).join('')}
+      <button class="btn" data-act="confirmlearned" style="margin-top:16px">Confirm learned</button></div>` : ''}
     </div><div class="s-foot">${more ? `<button class="btn ghost" data-act="more">Learn 5 more words</button>` : ''}
     <button class="btn" data-act="close">Done</button></div>`;
 }
@@ -303,7 +328,7 @@ function sentHTML(x, opts = {}) {
 function sentTodayCard() {
   const L = countLearned(CORE);
   if (!sentsOpen()) return `<div class="card"><h2>Sentence lessons</h2><p class="muted small" style="margin:0 0 8px">Unlock at ${SENT_UNLOCK} learned Core words — then real sentences open up as you learn the words in them.</p>
-    <div class="bar"><i class="l" style="width:${L / SENT_UNLOCK * 100}%"></i></div><p class="small muted" style="margin:6px 0 0">${L} / ${SENT_UNLOCK}</p></div>`;
+    <div class="bar"><i class="l" style="width:${L / SENT_UNLOCK * 100}%"></i></div><p class="small muted" style="margin:8px 0 0">${L} / ${SENT_UNLOCK}</p></div>`;
   const due = sentDue().length, nw = sentNew().length, open = SENTS.filter(sentReady).length;
   return `<div class="card"><h2>Sentence lessons</h2><p class="muted small" style="margin:0 0 12px">${open} of ${SENTS.length} sentences unlocked from your learned words${due || nw ? ` · ${due} to review, ${nw} new` : ''}.</p>
     ${due || nw ? `<button class="btn" id="sgo">Practise sentences</button>` : `<button class="btn ghost" id="sview">See what's next</button>`}</div>`;
@@ -355,27 +380,28 @@ function startSentSession() {
   if (!q.length) return render();
   prefetchAudio([...new Set(q.map(it => sentAudio(SBYID[it.id].text)))]);
   ses = { type: 'sent', q, pos: 0, total: q.length, done: { ok: 0, miss: 0, n: fresh.length }, retried: {} };
-  $('#session').hidden = false; drawSent();
+  showSession(); drawSent();
 }
 function sentFoot(inner) { return `<div class="s-foot">${inner}</div>`; }
 function drawSent() {
   if (ses.pos >= ses.q.length) return drawSentDone();
   const it = ses.q[ses.pos], x = SBYID[it.id];
   const top = `<div class="s-top"><button class="x" data-act="close" aria-label="Close">×</button><div class="bar"><i style="width:${Math.round(ses.pos / ses.total * 100)}%"></i></div><span class="left">${ses.q.length - ses.pos}</span></div>`;
+  const enter = ses.drawn !== ses.pos ? ' enter' : ''; ses.drawn = ses.pos;
   let body, foot;
   const words = x.toks.filter(t => !t.punct);
   if (it.mode === 'read' || words.length < 2) {
-    body = `<div class="flash"><span class="tag new">${it.mode === 'read' ? 'New sentence' : 'Sentence'}</span>${sentHTML(x)}<div class="mean" style="margin-top:12px">${esc(x.en)}</div>
+    body = `<div class="flash${enter}"><span class="tag new">${it.mode === 'read' ? 'New sentence' : 'Sentence'}</span>${sentHTML(x)}<div class="mean" style="margin-top:12px">${esc(x.en)}</div>
       <button class="speak" data-act="sspeak" aria-label="Play audio">${SPK}</button></div>`;
     foot = it.mode === 'read' ? `<button class="btn" data-act="snext">Next</button>` : `<button class="btn" data-act="sgood">Got it</button>`;
   } else {
     if (!it.bank) { it.bank = shuffle(words.map((t, i) => ({ ...t, k: i }))); it.ans = []; it.result = null; }
-    const tile = (t, where) => `<button class="tile" data-tile="${where}:${t.k}"><span class="tp">${S.settings.tones ? pyHTML(t.p) : esc(t.p)}</span><span class="th">${esc(t.w)}</span></button>`;
+    const tile = (t, where) => `<button class="tile${it.moved === t.k ? ' pop' : ''}" data-tile="${where}:${t.k}"><span class="tp">${S.settings.tones ? pyHTML(t.p) : esc(t.p)}</span><span class="th">${esc(t.w)}</span></button>`;
     const resultHTML = it.result == null ? '' : it.result
-      ? `<div class="res ok">✓ Correct</div>${sentHTML(x)}`
-      : `<div class="res bad">Not quite — the answer is:</div>${sentHTML(x)}`;
-    body = `<div class="flash build"><span class="tag">Build the sentence</span>
-      <div class="mean q" style="margin-top:22px">${esc(x.en)}</div>
+      ? `<div class="rv"><div class="res ok">✓ Correct</div>${sentHTML(x)}</div>`
+      : `<div class="rv"><div class="res bad">Not quite — the answer is:</div>${sentHTML(x)}</div>`;
+    body = `<div class="flash build${enter}"><span class="tag">Build the sentence</span>
+      <div class="mean q" style="margin-top:24px">${esc(x.en)}</div>
       <div class="ans">${it.ans.map(t => tile(t, 'a')).join('') || '<span class="muted small">Tap the words in order</span>'}</div>
       ${it.result == null ? `<div class="bank">${it.bank.map(t => tile(t, 'b')).join('')}</div>` : resultHTML + `<button class="speak" data-act="sspeak" aria-label="Play audio">${SPK}</button>`}</div>`;
     foot = it.result == null
@@ -402,7 +428,7 @@ function sentClick(e) {
     if (it.result != null) return;
     const [where, k] = a.dataset.tile.split(':'), from = where === 'b' ? it.bank : it.ans, to = where === 'b' ? it.ans : it.bank;
     const i = from.findIndex(t => t.k === +k); if (i < 0) return;
-    to.push(from.splice(i, 1)[0]); return drawSent();
+    to.push(from.splice(i, 1)[0]); it.moved = +k; drawSent(); it.moved = null; return;
   }
   const act = a.dataset.act;
   if (act === 'close') return endSession();
@@ -433,7 +459,7 @@ let tab = 'today';
 const titles = { today: 'Today', words: 'Words', sentences: 'Sentences', progress: 'Progress', settings: 'Settings' };
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  tab = b.dataset.tab; render(); $('#view').scrollTop = 0;
+  tab = b.dataset.tab; render(); $('#view').scrollTop = 0; replay($('#view'), 'view-in');
 });
 function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -447,7 +473,7 @@ function ring(val, max, label) {
   const r = 48, C = 2 * Math.PI * r, f = max ? val / max : 0;
   return `<div class="ring"><svg width="112" height="112"><circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--line)" stroke-width="10"/>
     <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round"
-    stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}"/></svg><div class="num"><b>${fmt(val)}</b><span>of ${fmt(max)}</span></div></div>`;
+    stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" class="arc" style="--c:${C}"/></svg><div class="num"><b>${fmt(val)}</b><span>of ${fmt(max)}</span></div></div>`;
 }
 
 function renderToday() {
@@ -467,7 +493,7 @@ function renderToday() {
     <div class="card"><div class="hero">${hero}</div>
       <div class="counts"><div><b>${due}</b><span>to review</span></div><div><b>${nl}</b><span>new today</span></div><div><b>${lg.r}</b><span>done today</span></div></div>
       ${action}</div>
-    ${nextWords.length ? `<div class="card"><h2>Coming up today</h2>${nextWords.map(h => `<div class="row" style="padding:4px 0"><span class="zh" style="font-size:22px;min-width:2.6em">${esc(h)}</span><span class="muted small">${esc(BYH[h].m)}</span></div>`).join('')}</div>` : ''}
+    ${nextWords.length ? `<div class="card"><h2>Coming up today</h2>${nextWords.map(h => `<div class="row" style="padding:4px 0"><span class="zh" style="font-size:22px;min-width:2.6em">${esc(h)}</span><span class="muted small">${esc(BYH[h].s)}</span></div>`).join('')}</div>` : ''}
     ${sentTodayCard()}
     <div class="card small muted">Each day: review words that are due, then learn ${S.settings.perDay} new ones. Grade yourself honestly — words you find easy come back less often. After you recall a word with a week's gap, you'll be asked to confirm it as <b>learned</b>.</div>`;
   const go = $('#go'); if (go) go.onclick = () => startSession();
@@ -495,8 +521,8 @@ function drawList() {
     (!raw || w.h.includes(raw) || (pq && PLAIN[w.i].includes(pq)) || w.m.toLowerCase().includes(raw)));
   const shown = res.slice(0, wf.lim);
   $('#wlist').innerHTML = `<p class="muted small">${fmt(res.length)} word${res.length === 1 ? '' : 's'}</p>` +
-    (shown.length ? `<div class="wl">${shown.map(w => `<button class="wr" data-h="${esc(w.h)}"><span class="zh">${esc(w.h)}</span>
-      <span class="info"><div class="p">${esc(w.p)}</div><div class="muted">${esc(w.m)}</div></span><span class="dot ${status(w.h)}"></span></button>`).join('')}</div>` : '') +
+    (shown.length ? `<div class="wl">${shown.map(w => `<button class="wr ${status(w.h)}" data-h="${esc(w.h)}"><span class="zh">${esc(w.h)}</span>
+      <span class="info"><div class="p">${esc(w.p)}</div><div class="muted">${esc(w.s)}</div></span>${status(w.h) === 'new' ? '' : `<span class="st">${status(w.h) === 'learned' ? 'Learned' : 'Learning'}</span>`}</button>`).join('')}</div>` : '') +
     (res.length > wf.lim ? `<button class="btn plain" id="morew">Show more</button>` : '');
   $('#wlist').onclick = e => {
     if (e.target.id === 'morew') { wf.lim += 300; return drawList(); }
@@ -514,7 +540,7 @@ function openWord(h) {
     ${st !== 'learned' ? `<button class="btn" data-act="learn">Mark as learned</button>` : `<button class="btn ghost" data-act="unlearn">Not sure any more — back to learning</button>`}
     ${st === 'new' ? `<button class="btn ghost" data-act="study">Add to today's reviews</button>` : ''}
     <button class="btn plain" data-act="close">Close</button></div>`;
-  sh.hidden = false;
+  sh.classList.remove('closing'); sh.hidden = false; replay(sh, 'opening');
   sh.onclick = e => {
     if (e.target === sh) return closeSheet();
     const a = e.target.closest('[data-act]'); if (!a) return;
@@ -526,7 +552,10 @@ function openWord(h) {
     closeSheet();
   };
 }
-function closeSheet() { $('#sheet').hidden = true; render(); }
+function closeSheet() {
+  const sh = $('#sheet'); sh.classList.remove('opening'); sh.classList.add('closing'); render();
+  setTimeout(() => { sh.hidden = true; sh.classList.remove('closing'); }, 200);
+}
 function dueIn(d) { const n = d - today(); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
 
 // Progress
@@ -554,7 +583,7 @@ function renderProgress() {
       <div class="legend"><span><i style="background:var(--good)"></i>Learned</span><span><i style="background:var(--hard);opacity:.55"></i>Learning</span><span><i style="background:var(--line)"></i>Not started</span></div></div>
     <div class="card"><h2>Last 14 days</h2>
       <div class="counts" style="margin-top:0"><div><b>🔥 ${st}</b><span>day streak</span></div><div><b>${S.best}</b><span>best streak</span></div><div><b>${fmt(total)}</b><span>total reviews</span></div></div>
-      <div class="days">${days.map(v => `<div class="${v ? '' : 'zero'}" style="height:${v / mx * 100}%" title="${v}"></div>`).join('')}</div>
+      <div class="days">${days.map((v, i) => `<div class="${v ? '' : 'zero'}" style="height:${v / mx * 100}%;--i:${i}" title="${v}"></div>`).join('')}</div>
       <div class="daylab"><span>${dl(t - 13)}</span><span>Today</span></div></div>`;
 }
 
@@ -568,7 +597,7 @@ function renderSettings() {
         <option value="zh" ${s.dir === 'zh' ? 'selected' : ''}>Chinese first</option><option value="en" ${s.dir === 'en' ? 'selected' : ''}>English first</option><option value="mix" ${s.dir === 'mix' ? 'selected' : ''}>Mixed</option></select></div>
       <div class="set"><span>Play audio automatically</span><input type="checkbox" id="autoplay" ${s.autoplay ? 'checked' : ''}></div>
       <div class="set"><span>Colour pinyin by tone<br><span class="small"><span class="t1">1st</span> · <span class="t2">2nd</span> · <span class="t3">3rd</span> · <span class="t4">4th</span> · <span class="t5">neutral</span></span></span><input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></div>
-      <div class="set"><span>Voice<br><span class="small muted">Recorded Mandarin voice (Xiaoxiao). No sound? Check the volume and that Silent mode is off.</span></span><button class="btn ghost" style="width:auto;padding:8px 14px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;谢谢</button></div></div>
+      <div class="set"><span>Voice<br><span class="small muted">Recorded Mandarin voice (Xiaoxiao). No sound? Check the volume and that Silent mode is off.</span></span><button class="btn ghost" style="width:auto;padding:8px 16px;font-size:15px;white-space:nowrap;flex:none" id="test">Test&nbsp;谢谢</button></div></div>
     <div class="card"><h2>Backup</h2><p class="muted small">Your progress is stored only on this phone. Save a backup now and then, or to move to a new phone.</p>
       <button class="btn ghost" id="exp">Save backup file</button><button class="btn ghost" id="imp">Restore from backup</button>
       <input type="file" id="impf" accept="application/json,.json" hidden></div>
@@ -612,7 +641,7 @@ function importData(e) {
 
 let toastT;
 function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  const t = $('#toast'); t.textContent = msg; t.hidden = false; replay(t, 'opening');
   clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
